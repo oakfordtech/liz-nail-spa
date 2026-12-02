@@ -1,0 +1,11 @@
+{
+  "PublicSiteGallery": {
+    "carousel": "carousel",
+    "slide": "photograph",
+    "previous": "Previous photographs",
+    "next": "Next photographs",
+    "instructions": "Photo gallery. Use the left and right arrow keys to explore.",
+    "item": "{current} of {total}",
+    "position": "View {current} of {total}"
+  }
+}

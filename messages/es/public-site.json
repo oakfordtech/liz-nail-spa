@@ -1,0 +1,146 @@
+{
+  "PublicSite": {
+    "metadata": {
+      "title": "Manicura y pedicura en Barcelona · Liz Tascón Nail Spa",
+      "description": "Manicura y pedicura en la Sagrada Família, Barcelona. Consulta servicios, precios, horarios y cómo llegar a Liz Tascón Nail Spa."
+    },
+    "business": {
+      "name": "Liz Tascón",
+      "descriptor": "Nail Spa",
+      "openingHours": "Lun–dom · {opens}–{closes}",
+      "location": "Castillejos 251–253",
+      "streetAddress": "Carrer dels Castillejos 251-253, Local 2",
+      "addressLocality": "Barcelona",
+      "address": "{streetAddress}, {addressLocality}"
+    },
+    "navigation": {
+      "label": "Navegación del salón",
+      "openMenu": "Abrir menú",
+      "closeMenu": "Cerrar menú",
+      "home": "Inicio",
+      "about": "El salón",
+      "services": "Servicios",
+      "visit": "Visítanos",
+      "action": "Agenda tu cita"
+    },
+    "hero": {
+      "title": "Manicura y pedicura,",
+      "emphasis": "un momento para ti.",
+      "description": "Esmaltado tradicional, semipermanente y diseño de uñas en el barrio de la Sagrada Família, Barcelona.",
+      "action": "Ver servicios y precios"
+    },
+    "about": {
+      "title": "Tu salón de uñas,",
+      "emphasis": "en Barcelona.",
+      "introduction": "En Liz Tascón Nail Spa cuidamos tus manos y pies con una atención cercana y personalizada. Nuestro salón está en Carrer dels Castillejos, en el Eixample.",
+      "approach": "Esmaltes discretos, colores intensos o diseños de uñas: elige el acabado que va contigo.",
+      "image": {
+        "alt": "Fachada acristalada de Liz Tascón Nail Spa con rótulo iluminado y mesas de manicura en el interior"
+      }
+    },
+    "services": {
+      "title": "Cuidado para manos",
+      "emphasis": "y pies.",
+      "description": "Descubre una selección de manicuras, pedicuras y packs. Opciones de esmaltado tradicional, semipermanente y alargamiento de uñas.",
+      "categoryNavigationLabel": "Categorías de servicios",
+      "count": "{count, plural, one {# servicio} other {# servicios}}",
+      "catalogTitle": "Servicios",
+      "catalogEmphasis": "y precios.",
+      "categories": {
+        "manicure": {
+          "name": "Manicura",
+          "description": "Esmaltado tradicional, semipermanente, base fortalecedora y alargamiento de uñas.",
+          "traditional": {
+            "name": "Manicura completa tradicional",
+            "description": "Esmalte clásico para dar color a tus uñas en una manicura completa."
+          },
+          "semipermanent": {
+            "name": "Manicura completa semipermanente",
+            "description": "Manicura completa con esmaltado semipermanente."
+          },
+          "strengthening": {
+            "name": "Manicura semipermanente + base fortalecedora",
+            "description": "Esmaltado semipermanente combinado con una base fortalecedora."
+          },
+          "extensions": {
+            "name": "Alargamiento de uñas · M",
+            "description": "Alargamiento de uñas en tamaño M."
+          }
+        },
+        "pedicure": {
+          "name": "Pedicura",
+          "description": "Opciones exprés y completas, con esmalte tradicional o semipermanente.",
+          "expressTraditional": {
+            "name": "Pedicura exprés tradicional",
+            "description": "Pedicura en modalidad exprés con esmaltado tradicional."
+          },
+          "traditional": {
+            "name": "Pedicura completa tradicional",
+            "description": "Pedicura completa con esmaltado tradicional."
+          },
+          "expressSemipermanent": {
+            "name": "Pedicura exprés semipermanente",
+            "description": "Pedicura en modalidad exprés con esmaltado semipermanente."
+          },
+          "semipermanent": {
+            "name": "Pedicura completa semipermanente",
+            "description": "Pedicura completa con esmaltado semipermanente."
+          }
+        },
+        "packs": {
+          "name": "Packs",
+          "imageAlt": "Manicura y pedicura francesa coordinadas sobre lino de color crema",
+          "description": "Packs de manicura y pedicura, con opciones de uñas nuevas o relleno.",
+          "traditional": {
+            "name": "Manicura y pedicura completas · tradicional",
+            "description": "Manicura y pedicura completas con esmalte tradicional."
+          },
+          "semipermanent": {
+            "name": "Manicura y pedicura completas · semipermanente",
+            "description": "Manicura y pedicura completas con esmaltado semipermanente."
+          },
+          "extensions": {
+            "name": "Uñas nuevas + pedicura semipermanente",
+            "description": "Un servicio de uñas nuevas combinado con pedicura semipermanente."
+          },
+          "refill": {
+            "name": "Relleno + pedicura semipermanente",
+            "description": "Relleno de uñas combinado con pedicura semipermanente."
+          }
+        }
+      }
+    },
+    "gallery": {
+      "title": "Galería de manicura",
+      "emphasis": "y pedicura.",
+      "images": {
+        "nudeWaves": "Manicura nude en uñas cortas con ondas blancas",
+        "nudeBurgundy": "Manicura nude con puntas burdeos y pequeños detalles blancos",
+        "red": "Manicura roja brillante en uñas almendradas",
+        "aqua": "Manicura verde agua con remolinos blancos y tonos pastel",
+        "starfish": "Manicura blanca con estrellas de mar naranjas en relieve",
+        "silverTips": "Manicura nude con puntas cuadradas de brillo plateado",
+        "frenchPedicure": "Pedicura francesa con base rosa y puntas blancas",
+        "mintPedicure": "Pedicura con esmalte verde menta brillante"
+      }
+    },
+    "closing": {
+      "title": "Ven a conocernos.",
+      "description": "Te esperamos en el barrio de la Sagrada Família, todos los días de {opens} a {closes}.",
+      "action": "Cómo llegar"
+    },
+    "footer": {
+      "description": "Salón de uñas en la Sagrada Família, Barcelona. Manicura, pedicura y diseño de uñas.",
+      "menuLabel": "Explora",
+      "socialLabel": "Contacto",
+      "copyright": "© {year} Liz Tascón Nail Spa",
+      "addressLabel": "Dónde estamos",
+      "hoursLabel": "Horario",
+      "action": "Cómo llegar",
+      "social": {
+        "instagram": "Instagram",
+        "whatsapp": "WhatsApp"
+      }
+    }
+  }
+}

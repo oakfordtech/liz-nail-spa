@@ -1,0 +1,55 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import "./helpers/public-site-render.mjs";
+
+const { getSiteMetadata, getSiteOrigin } = await import("../lib/seo.ts");
+const { default: sitemap } = await import("../app/sitemap.ts");
+
+test("publication metadata uses an explicit origin and Spanish as the default", () => {
+  const previousOrigin = process.env.SITE_URL;
+  const previousEnvironment = process.env.VERCEL_ENV;
+  try {
+    delete process.env.SITE_URL;
+    delete process.env.VERCEL_ENV;
+    assert.equal(getSiteOrigin(), undefined);
+    assert.equal(getSiteMetadata("es").robots.index, false);
+    assert.equal(getSiteMetadata("es").alternates, undefined);
+    assert.deepEqual(sitemap(), []);
+
+    process.env.SITE_URL = "https://liz-tascon.example/";
+    for (const locale of ["es", "en"]) {
+      const metadata = getSiteMetadata(locale);
+      assert.equal(metadata.robots.index, true);
+      assert.equal(
+        metadata.alternates.canonical,
+        `https://liz-tascon.example${locale === "es" ? "/" : "/en/"}`,
+      );
+      assert.deepEqual(metadata.alternates.languages, {
+        es: "https://liz-tascon.example/",
+        en: "https://liz-tascon.example/en/",
+        "x-default": "https://liz-tascon.example/",
+      });
+      assert.equal(metadata.openGraph.url, metadata.alternates.canonical);
+    }
+    assert.equal(sitemap().length, 2);
+
+    process.env.VERCEL_ENV = "preview";
+    assert.equal(getSiteMetadata("es").robots.index, false);
+    assert.deepEqual(sitemap(), []);
+
+    for (const invalid of [
+      "http://liz-tascon.example",
+      "https://liz-tascon.example/path",
+      "https://name:password@liz-tascon.example",
+      "https://liz-tascon.example/?query=yes",
+    ]) {
+      process.env.SITE_URL = invalid;
+      assert.throws(() => getSiteOrigin());
+    }
+  } finally {
+    if (previousOrigin === undefined) delete process.env.SITE_URL;
+    else process.env.SITE_URL = previousOrigin;
+    if (previousEnvironment === undefined) delete process.env.VERCEL_ENV;
+    else process.env.VERCEL_ENV = previousEnvironment;
+  }
+});

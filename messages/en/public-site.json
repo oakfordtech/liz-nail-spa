@@ -1,0 +1,146 @@
+{
+  "PublicSite": {
+    "metadata": {
+      "title": "Manicures and pedicures in Barcelona · Liz Tascón Nail Spa",
+      "description": "Manicures and pedicures in Sagrada Família, Barcelona. Explore services, prices, opening hours and directions to Liz Tascón Nail Spa."
+    },
+    "business": {
+      "name": "Liz Tascón",
+      "descriptor": "Nail Spa",
+      "openingHours": "Mon–Sun · {opens}–{closes}",
+      "location": "Castillejos 251–253",
+      "streetAddress": "Carrer dels Castillejos 251-253, Local 2",
+      "addressLocality": "Barcelona",
+      "address": "{streetAddress}, {addressLocality}"
+    },
+    "navigation": {
+      "label": "Salon navigation",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "home": "Home",
+      "about": "The salon",
+      "services": "Services",
+      "visit": "Visit us",
+      "action": "Book your appointment"
+    },
+    "hero": {
+      "title": "Manicures and pedicures,",
+      "emphasis": "a moment for you.",
+      "description": "Classic polish, gel polish and nail art in Barcelona’s Sagrada Família neighbourhood.",
+      "action": "View services and prices"
+    },
+    "about": {
+      "title": "Your nail salon,",
+      "emphasis": "in Barcelona.",
+      "introduction": "At Liz Tascón Nail Spa, we care for your hands and feet with friendly, personal service. Our salon is on Carrer dels Castillejos in the Eixample district.",
+      "approach": "Understated polish, bold colours or nail art: choose the finish that feels like you.",
+      "image": {
+        "alt": "Glass-fronted Liz Tascón Nail Spa with an illuminated sign and manicure tables inside"
+      }
+    },
+    "services": {
+      "title": "Care for hands",
+      "emphasis": "and feet.",
+      "description": "Explore a selection of manicures, pedicures and packages, with classic polish, gel polish and nail extension options.",
+      "categoryNavigationLabel": "Service categories",
+      "count": "{count, plural, one {# service} other {# services}}",
+      "catalogTitle": "Services",
+      "catalogEmphasis": "and prices.",
+      "categories": {
+        "manicure": {
+          "name": "Manicure",
+          "description": "Classic polish, gel polish, strengthening bases and nail extensions.",
+          "traditional": {
+            "name": "Full classic manicure",
+            "description": "Classic nail polish for a touch of colour in a full manicure."
+          },
+          "semipermanent": {
+            "name": "Full gel polish manicure",
+            "description": "A full manicure finished with gel polish."
+          },
+          "strengthening": {
+            "name": "Gel polish manicure + strengthening base",
+            "description": "Gel polish combined with a strengthening base."
+          },
+          "extensions": {
+            "name": "Nail extensions · M",
+            "description": "Nail extensions in size M."
+          }
+        },
+        "pedicure": {
+          "name": "Pedicure",
+          "description": "Express and full pedicures, with classic polish or gel polish.",
+          "expressTraditional": {
+            "name": "Express classic pedicure",
+            "description": "An express pedicure finished with classic nail polish."
+          },
+          "traditional": {
+            "name": "Full classic pedicure",
+            "description": "A full pedicure finished with classic nail polish."
+          },
+          "expressSemipermanent": {
+            "name": "Express gel polish pedicure",
+            "description": "An express pedicure finished with gel polish."
+          },
+          "semipermanent": {
+            "name": "Full gel polish pedicure",
+            "description": "A full pedicure finished with gel polish."
+          }
+        },
+        "packs": {
+          "name": "Packages",
+          "imageAlt": "Matching French manicure and pedicure on cream linen",
+          "description": "Manicure and pedicure packages, including new nail set and refill options.",
+          "traditional": {
+            "name": "Full manicure + pedicure · classic polish",
+            "description": "A full manicure and pedicure with classic nail polish."
+          },
+          "semipermanent": {
+            "name": "Full manicure + pedicure · gel polish",
+            "description": "A full manicure and pedicure with gel polish."
+          },
+          "extensions": {
+            "name": "New nail set + gel polish pedicure",
+            "description": "A new nail set combined with a gel polish pedicure."
+          },
+          "refill": {
+            "name": "Nail refill + gel polish pedicure",
+            "description": "A nail refill combined with a gel polish pedicure."
+          }
+        }
+      }
+    },
+    "gallery": {
+      "title": "Manicure and pedicure",
+      "emphasis": "photo gallery.",
+      "images": {
+        "nudeWaves": "Short nude manicure with white waves",
+        "nudeBurgundy": "Nude manicure with burgundy tips and small white details",
+        "red": "Glossy red manicure on almond-shaped nails",
+        "aqua": "Aqua manicure with white and pastel swirls",
+        "starfish": "White manicure with raised orange starfish designs",
+        "silverTips": "Nude manicure with square silver glitter tips",
+        "frenchPedicure": "French pedicure with a pink base and white tips",
+        "mintPedicure": "Pedicure with glossy mint-green polish"
+      }
+    },
+    "closing": {
+      "title": "Come and meet us.",
+      "description": "Visit us in the Sagrada Família neighbourhood, every day from {opens} to {closes}.",
+      "action": "Get directions"
+    },
+    "footer": {
+      "description": "Nail salon in Sagrada Família, Barcelona. Manicures, pedicures and nail art.",
+      "menuLabel": "Explore",
+      "socialLabel": "Get in touch",
+      "copyright": "© {year} Liz Tascón Nail Spa",
+      "addressLabel": "Find us",
+      "hoursLabel": "Opening hours",
+      "action": "Get directions",
+      "social": {
+        "instagram": "Instagram",
+        "whatsapp": "WhatsApp"
+      }
+    }
+  }
+}
