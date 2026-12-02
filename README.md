@@ -29,14 +29,17 @@ Vinna's port 3000 available. The user starts and manages servers.
 
 1. Create a GitHub repository from this directory and import it into Vercel.
    Keep the project root at the repository root. `vercel.json` specifies the
-   install command, build command and static `out` directory; Node.js is `26.x`.
+   install and build commands; Node.js is `26.x`. Leave the Output Directory
+   override disabled: Vercel's Next.js integration detects the static export
+   automatically. The local export is still generated in `out/`.
 2. For Production only, set `SITE_URL` to the final HTTPS origin, without a path.
    This is public configuration, not a credential. No Vinna environment variables
    or Vercel integration tokens are needed by the site.
 3. Build a preview and review both languages, mobile/desktop layouts, the menu,
    carousel, focus, images, map and contact links before publishing.
-4. Connect the approved domain in Vercel and verify canonical/hreflang tags,
-   `robots.txt`, `sitemap.xml`, structured data and social sharing on that domain.
+4. Use the project's stable production `vercel.app` URL, or an approved custom
+   domain if available. Verify canonical/hreflang tags, `robots.txt`, `sitemap.xml`,
+   structured data and social sharing on that URL.
 
 Without `SITE_URL`, the pages render normally with `noindex` and omit canonical,
 hreflang and absolute sharing URLs. Vercel Preview builds remain `noindex` even
