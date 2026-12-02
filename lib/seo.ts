@@ -68,6 +68,9 @@ export function getSiteMetadata(locale: Locale): Metadata {
       images,
     },
     icons: { icon: "/icon.svg" },
+    verification: {
+      google: "UoPRv-n3IXXgEKyygRCg3IlZsSjAypZORXg17JZk07I",
+    },
     robots: { index: isIndexable(), follow: true },
   };
 }
