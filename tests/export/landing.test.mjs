@@ -53,7 +53,14 @@ for (const locale of ["es", "en"]) {
       assert.ok(existsSync(new URL(`out${src}`, root)), src);
     }
     assert.doesNotMatch(html, /\/_next\/image\?/);
-    assert.ok(existsSync(new URL("out/icon.svg", root)));
+    assert.match(
+      html,
+      /<link rel="icon" href="\/favicon\.png"[^>]*type="image\/png"[^>]*sizes="192x192"/,
+    );
+    const icon = readFileSync(new URL("out/favicon.png", root));
+    assert.equal(icon.toString("hex", 0, 8), "89504e470d0a1a0a");
+    assert.equal(icon.readUInt32BE(16), 192);
+    assert.equal(icon.readUInt32BE(20), 192);
     assert.match(
       html,
       indexable
@@ -62,6 +69,30 @@ for (const locale of ["es", "en"]) {
     );
 
     if (origin) {
+      const structuredData = [
+        ...html.matchAll(
+          /<script type="application\/ld\+json">(.*?)<\/script>/gs,
+        ),
+      ].map((match) => JSON.parse(match[1]));
+      const website = structuredData.find(
+        (data) => data["@type"] === "WebSite",
+      );
+      const business = structuredData.find(
+        (data) => data["@type"] === "NailSalon",
+      );
+      assert.equal(website.name, "Liz Tascón Nail Spa");
+      assert.equal(website.url, `${origin}/`);
+      assert.equal(website.publisher["@id"], business["@id"]);
+      assert.equal(business.url, `${origin}/`);
+      assert.equal(
+        business.logo.url,
+        `${origin}/businesses/liz-tascon/logo.png`,
+      );
+      const logo = readFileSync(
+        new URL(`out${new URL(business.logo.url).pathname}`, root),
+      );
+      assert.equal(logo.readUInt32BE(16), business.logo.width);
+      assert.equal(logo.readUInt32BE(20), business.logo.height);
       const canonical = `${origin}${locale === "es" ? "/" : "/en/"}`;
       assert.ok(html.includes(`rel="canonical" href="${canonical}"`));
       assert.ok(html.includes(`hrefLang="es" href="${origin}/"`));

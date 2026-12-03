@@ -67,7 +67,9 @@ export function getSiteMetadata(locale: Locale): Metadata {
       description: metadata.description,
       images,
     },
-    icons: { icon: "/icon.svg" },
+    icons: {
+      icon: { url: "/favicon.png", type: "image/png", sizes: "192x192" },
+    },
     verification: {
       google: "UoPRv-n3IXXgEKyygRCg3IlZsSjAypZORXg17JZk07I",
     },

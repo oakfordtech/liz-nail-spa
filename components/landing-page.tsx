@@ -14,16 +14,36 @@ export async function LandingPage({ locale }: { locale: Locale }) {
         ...content.structuredData,
         ...(origin
           ? {
-              url: `${origin}${locale === "es" ? "/" : "/en/"}`,
+              "@id": `${origin}/#business`,
+              url: `${origin}/`,
+              logo: {
+                "@type": "ImageObject",
+                url: `${origin}/businesses/liz-tascon/logo.png`,
+                width: 1200,
+                height: 270,
+              },
               image: `${origin}/businesses/liz-tascon/salon.webp`,
             }
           : {}),
+      }
+    : undefined;
+  const website = origin
+    ? {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": `${origin}/#website`,
+        name: `${content.business.name} ${content.business.descriptor}`,
+        alternateName: content.business.name,
+        url: `${origin}/`,
+        inLanguage: ["es", "en"],
+        publisher: { "@id": `${origin}/#business` },
       }
     : undefined;
 
   return (
     <>
       {data ? <PublicSiteStructuredData data={data} /> : null}
+      {website ? <PublicSiteStructuredData data={website} /> : null}
       <NailoraSite content={content} />
     </>
   );
