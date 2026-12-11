@@ -16,8 +16,15 @@ export async function getLizTasconFixture(): Promise<PublicSiteContent> {
   const address = t("business.address", { streetAddress, addressLocality });
   const hours = { opens: "09:30", closes: "20:30" };
   const whatsappNumber = "34672418216";
+  const telephone = `+${whatsappNumber}`;
   const instagramHref = "https://www.instagram.com/liztascon.nailspa/";
   const mapHref = "https://maps.app.goo.gl/5A4HwLXssRYRzcdH7";
+  // Manual Google profile snapshot (2026-12-11), not a live integration.
+  const googleReviews = {
+    rating: 5,
+    count: 12,
+    href: "https://share.google/3A2VN40IRvYGek5Vy",
+  };
   const images = {
     nudeWaves: {
       src: "/businesses/liz-tascon/manicura-nude-ondas-blancas.webp",
@@ -196,13 +203,14 @@ export async function getLizTasconFixture(): Promise<PublicSiteContent> {
           ...hours,
         },
       ],
-      telephone: `+${whatsappNumber}`,
+      telephone,
       sameAs: [instagramHref],
       hasMap: mapHref,
     },
     business: {
       name,
       descriptor,
+      telephone,
       logo: {
         src: "/businesses/liz-tascon/logo-combinado.svg",
         width: 418.2,
@@ -242,9 +250,33 @@ export async function getLizTasconFixture(): Promise<PublicSiteContent> {
       action: { label: t("hero.action"), href: "#services" },
     },
     about: {
+      eyebrow: t("about.eyebrow"),
       title: t("about.title"),
       emphasis: t("about.emphasis"),
-      paragraphs: [t("about.introduction"), t("about.approach")],
+      paragraphs: [t("about.introduction")],
+      highlights: [
+        {
+          value: format.number(googleReviews.rating, {
+            minimumFractionDigits: 1,
+            maximumFractionDigits: 1,
+          }),
+          label: t("about.highlights.rating"),
+          icon: "rating",
+          href: googleReviews.href,
+        },
+        {
+          value: format.number(googleReviews.count),
+          label: t("about.highlights.reviews"),
+          icon: "reviews",
+          href: googleReviews.href,
+        },
+        {
+          value: addressLocality,
+          label: t("about.highlights.location"),
+          icon: "location",
+          href: googleReviews.href,
+        },
+      ],
       image: {
         src: "/businesses/liz-tascon/salon.webp",
         alt: t("about.image.alt"),
@@ -258,6 +290,11 @@ export async function getLizTasconFixture(): Promise<PublicSiteContent> {
       categoryNavigationLabel: t("services.categoryNavigationLabel"),
       catalogTitle: t("services.catalogTitle"),
       catalogEmphasis: t("services.catalogEmphasis"),
+      catalogDescription: t("services.catalogDescription"),
+      catalogAction: {
+        label: t("navigation.action"),
+        href: `https://wa.me/${whatsappNumber}`,
+      },
       categories: categories.map((category) => ({
         ...category,
         countLabel: t("services.count", { count: category.items.length }),
@@ -279,8 +316,16 @@ export async function getLizTasconFixture(): Promise<PublicSiteContent> {
     },
     closing: {
       title: t("closing.title"),
-      description: t("closing.description", hours),
-      action: { label: t("closing.action"), href: mapHref },
+      emphasis: t("closing.emphasis"),
+      description: t("closing.description"),
+      image: {
+        src: "/businesses/liz-tascon/manicura-burdeos-libro-cita.webp",
+        objectPosition: "center",
+      },
+      action: {
+        label: t("closing.action"),
+        href: `https://wa.me/${whatsappNumber}`,
+      },
     },
     footer: {
       description: t("footer.description"),

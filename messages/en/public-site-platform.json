@@ -1,6 +1,7 @@
 {
   "PublicSitePlatform": {
     "attribution": "Made by Oakford Tech",
-    "skipLink": "Skip to content"
+    "skipLink": "Skip to content",
+    "callBusiness": "Call {name}"
   }
 }

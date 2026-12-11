@@ -23,7 +23,7 @@ export function NailoraGalleryCarousel({
   const [carouselRef, api] = useEmblaCarousel({
     active: images.length > 1,
     align: "start",
-    loop: false,
+    loop: true,
     breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } },
   });
   const [state, setState] = useState({
@@ -94,6 +94,7 @@ export function NailoraGalleryCarousel({
       role="group"
       aria-roledescription={t("carousel")}
       aria-labelledby="gallery-title"
+      className={styles.galleryCarousel}
       onKeyDown={handleKeyDown}
     >
       <div
@@ -124,7 +125,15 @@ export function NailoraGalleryCarousel({
               }
               className={styles.gallerySlide}
             >
-              <div className={styles.galleryImage}>
+              <div
+                className={styles.galleryImage}
+                data-entrance-part="image"
+                style={
+                  {
+                    "--entry-delay": `${300 + (index % columns) * 200}ms`,
+                  } as CSSProperties
+                }
+              >
                 <Image
                   src={image.src}
                   alt={image.alt}
@@ -142,14 +151,12 @@ export function NailoraGalleryCarousel({
       {images.length > 1 ? (
         <div
           className={styles.galleryControls}
+          data-entrance-part="action"
+          style={{ "--entry-delay": "900ms" } as CSSProperties}
           data-scrollable={scrollable}
           aria-hidden={!scrollable}
         >
-          <p
-            className={styles.galleryPosition}
-            role="status"
-            aria-atomic="true"
-          >
+          <p className="sr-only" role="status" aria-atomic="true">
             {t("position", { current: state.current, total: state.positions })}
           </p>
           <div className={styles.galleryButtons}>

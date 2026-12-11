@@ -6,8 +6,10 @@ import {
   resolveNailoraBranding,
   type NailoraPalette,
 } from "@/lib/public-site/nailora-palette";
+import { NailoraMotion } from "./motion";
 import { NailoraHeader } from "./header";
 import { NailoraFooter } from "./footer";
+import { NailoraCallButton } from "./call-button";
 import { NailoraAbout } from "./sections/about";
 import { NailoraClosing } from "./sections/closing";
 import { NailoraGallery } from "./sections/gallery";
@@ -55,8 +57,13 @@ export function NailoraSite({
     ]),
   ) as CSSProperties;
   return (
-    <div
+    <NailoraMotion
       style={style}
+      buttonFillTransition={
+        palette["on-button"] === palette["on-button-hover"]
+          ? "smooth"
+          : "instant"
+      }
       className={`${styles.site} ${displayFont.variable} ${bodyFont.variable}`}
     >
       <a className={styles.skipLink} href="#main-content">
@@ -77,6 +84,12 @@ export function NailoraSite({
         navigation={navigation}
         footer={content.footer}
       />
-    </div>
+      {content.business.telephone ? (
+        <NailoraCallButton
+          telephone={content.business.telephone}
+          label={t("callBusiness", { name: content.business.name })}
+        />
+      ) : null}
+    </NailoraMotion>
   );
 }

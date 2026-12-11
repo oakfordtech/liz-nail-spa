@@ -41,8 +41,10 @@ for (const locale of ["es", "en"]) {
       assert.equal(hours.closes, "20:30");
       assert.ok(content.business.openingHours.includes(hours.opens));
       assert.ok(content.business.openingHours.includes(hours.closes));
-      assert.ok(content.closing.description.includes(hours.opens));
-      assert.ok(content.closing.description.includes(hours.closes));
+      assert.equal(
+        content.closing.action.href,
+        `https://wa.me/${data.telephone.slice(1)}`,
+      );
       assert.ok(
         content.footer.socialLinks.some(
           ({ href }) => href === `https://wa.me/${data.telephone.slice(1)}`,

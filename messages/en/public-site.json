@@ -30,12 +30,17 @@
       "action": "View services and prices"
     },
     "about": {
+      "eyebrow": "About us",
       "title": "Your nail salon,",
-      "emphasis": "in Barcelona.",
-      "introduction": "At Liz Tascón Nail Spa, we care for your hands and feet with friendly, personal service. Our salon is on Carrer dels Castillejos in the Eixample district.",
-      "approach": "Understated polish, bold colours or nail art: choose the finish that feels like you.",
+      "emphasis": "in Sagrada Família.",
+      "introduction": "At Liz Tascón Nail Spa, we care for your hands and feet with friendly, personal service. Find us on Carrer dels Castillejos, Barcelona.",
       "image": {
         "alt": "Glass-fronted Liz Tascón Nail Spa with an illuminated sign and manicure tables inside"
+      },
+      "highlights": {
+        "rating": "Google rating",
+        "reviews": "Google reviews",
+        "location": "Sagrada Família"
       }
     },
     "services": {
@@ -46,6 +51,7 @@
       "count": "{count, plural, one {# service} other {# services}}",
       "catalogTitle": "Services",
       "catalogEmphasis": "and prices.",
+      "catalogDescription": "Choose a manicure, pedicure or package and make time for yourself.",
       "categories": {
         "manicure": {
           "name": "Manicure",
@@ -125,9 +131,10 @@
       }
     },
     "closing": {
-      "title": "Come and meet us.",
-      "description": "Visit us in the Sagrada Família neighbourhood, every day from {opens} to {closes}.",
-      "action": "Get directions"
+      "title": "Your next appointment,",
+      "emphasis": "a moment for you.",
+      "description": "Message us on WhatsApp to arrange your service, day and time.",
+      "action": "Book your appointment"
     },
     "footer": {
       "description": "Nail salon in Sagrada Família, Barcelona. Manicures, pedicures and nail art.",

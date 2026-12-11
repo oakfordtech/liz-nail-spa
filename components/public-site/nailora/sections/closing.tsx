@@ -1,18 +1,38 @@
+import Image from "next/image";
 import type { PublicSiteContent } from "@/lib/public-site/types";
-import { NailoraSecondaryAction } from "../secondary-action";
+import { NailoraAction } from "../action";
 import styles from "../site.module.css";
 
 export function NailoraClosing({
   closing,
 }: Pick<PublicSiteContent, "closing">) {
   return (
-    <section aria-labelledby="closing-title" className={styles.closing}>
-      <div className={`${styles.container} ${styles.closingContent}`}>
-        <h2 id="closing-title" className={styles.sectionTitle}>
-          {closing.title}
-        </h2>
-        <p>{closing.description}</p>
-        <NailoraSecondaryAction action={closing.action} />
+    <section
+      aria-labelledby="closing-title"
+      className={`${styles.container} ${styles.closing}`}
+    >
+      <div className={styles.closingPanel}>
+        <Image
+          src={closing.image.src}
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 960px) calc(100vw - 48px), 912px"
+          className={`${styles.photo} ${styles.closingImage}`}
+          style={{ objectPosition: closing.image.objectPosition }}
+        />
+        <div className={styles.closingContent} data-entrance="heading">
+          <h2
+            data-entrance-part="title"
+            id="closing-title"
+            className={styles.sectionTitle}
+          >
+            {closing.title}
+            <em>{closing.emphasis}</em>
+          </h2>
+          <p data-entrance-part="description">{closing.description}</p>
+          <NailoraAction action={closing.action} />
+        </div>
       </div>
     </section>
   );

@@ -16,6 +16,7 @@ export type PublicSiteContent = {
     name: string;
     descriptor: string;
     logo?: PublicSiteLogo & { footer?: PublicSiteLogo };
+    telephone?: string;
     openingHours?: string;
     location?: string;
     address?: string;
@@ -35,9 +36,16 @@ export type PublicSiteContent = {
     action: PublicSiteAction;
   };
   about: {
+    eyebrow: string;
     title: string;
     emphasis: string;
     paragraphs: readonly string[];
+    highlights: readonly {
+      value: string;
+      label: string;
+      icon: "rating" | "reviews" | "location";
+      href: string;
+    }[];
     image: { src: string; alt: string; objectPosition?: string };
   };
   services: {
@@ -47,6 +55,8 @@ export type PublicSiteContent = {
     categoryNavigationLabel: string;
     catalogTitle: string;
     catalogEmphasis: string;
+    catalogDescription?: string;
+    catalogAction?: PublicSiteAction;
     categories: readonly {
       id: string;
       name: string;
@@ -56,7 +66,8 @@ export type PublicSiteContent = {
       items: readonly {
         id: string;
         name: string;
-        description: string;
+        description?: string;
+        image?: { src: string; alt: string };
         price?: string;
       }[];
     }[];
@@ -68,6 +79,8 @@ export type PublicSiteContent = {
   };
   closing: {
     title: string;
+    emphasis: string;
+    image: { src: string; objectPosition?: string };
     description: string;
     action: PublicSiteAction;
   };

@@ -1,9 +1,10 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import { ArrowUpRight, Clock3, MapPin, Menu, X } from "lucide-react";
 import type { PublicSiteContent } from "@/lib/public-site/types";
 import { NailoraBrand } from "./brand";
+import { NailoraActionLabel } from "./action";
 import styles from "./site.module.css";
 
 type HeaderProps = Pick<PublicSiteContent, "business" | "navigation">;
@@ -11,6 +12,27 @@ type HeaderProps = Pick<PublicSiteContent, "business" | "navigation">;
 export function NailoraHeader({ business, navigation }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuId = useId();
+  const headerRef = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const header = headerRef.current;
+    const site = header?.parentElement;
+    if (!header || !site) return;
+
+    const syncHeight = () => {
+      site.style.setProperty(
+        "--site-header-height",
+        `${header.getBoundingClientRect().height}px`,
+      );
+    };
+    syncHeight();
+    const observer = new ResizeObserver(syncHeight);
+    observer.observe(header);
+    return () => {
+      observer.disconnect();
+      site.style.removeProperty("--site-header-height");
+    };
+  }, []);
   const locationLabel = business.address ?? business.location;
   const locationText = (
     <>
@@ -23,7 +45,7 @@ export function NailoraHeader({ business, navigation }: HeaderProps) {
   );
 
   return (
-    <header className={styles.header}>
+    <header ref={headerRef} className={styles.header}>
       {business.openingHours || locationLabel ? (
         <div className={styles.infoBar}>
           <div className={`${styles.container} ${styles.infoContent}`}>
@@ -65,10 +87,10 @@ export function NailoraHeader({ business, navigation }: HeaderProps) {
             ))}
           </nav>
           <a
-            className={`${styles.primaryAction} ${styles.headerAction}`}
+            className={`${styles.secondaryAction} ${styles.headerAction}`}
             href={navigation.action.href}
           >
-            {navigation.action.label}
+            <NailoraActionLabel label={navigation.action.label} />
           </a>
           <button
             type="button"
@@ -98,11 +120,11 @@ export function NailoraHeader({ business, navigation }: HeaderProps) {
             </a>
           ))}
           <a
-            className={`${styles.primaryAction} ${styles.headerAction}`}
+            className={`${styles.secondaryAction} ${styles.headerAction}`}
             href={navigation.action.href}
             onClick={() => setMenuOpen(false)}
           >
-            {navigation.action.label}
+            <NailoraActionLabel label={navigation.action.label} />
           </a>
         </nav>
       </div>
