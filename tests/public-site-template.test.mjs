@@ -105,7 +105,13 @@ for (const locale of ["es", "en"]) {
       assert.match(html, /fill="currentColor"/);
       assert.equal([...html.matchAll(/class="servicePrice"/g)].length, 0);
       assert.equal([...html.matchAll(/class="brandLogo"/g)].length, 2);
-      assert.match(html, /href="https:\/\/wa\.me\/34672418216"/);
+      const whatsappLinks = [
+        ...html.matchAll(/href="(https:\/\/wa\.me\/[^"]+)"/g),
+      ];
+      assert.deepEqual(
+        new Set(whatsappLinks.map(([, href]) => href)),
+        new Set(["https://wa.me/34627273118"]),
+      );
       assert.match(html, />WhatsApp<\/a>/);
     }));
 

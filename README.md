@@ -82,7 +82,8 @@ Export tests inspect the actual generated HTML, asset paths, locale, prices,
 anchors and publication metadata. These checks do not prove browser layout,
 hydration, keyboard/touch behavior or external account availability.
 
-The WhatsApp link remains the existing `+34 672 41 82 16` pending the owner's
-verification; WhatsApp previously reported that it did not recognize that number.
+The salon uses `+34 627 27 31 18` for WhatsApp and the phone number in structured
+data. Verify that the WhatsApp link opens the salon's chat on a device with WhatsApp.
+
 Service descriptions remain neutral until Liz confirms what express/full options
 include. This extraction does not add booking or change those business facts.

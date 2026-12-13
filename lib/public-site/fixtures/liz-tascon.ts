@@ -19,7 +19,7 @@ export async function getLizTasconFixture(
   const addressLocality = t("business.addressLocality");
   const address = t("business.address", { streetAddress, addressLocality });
   const hours = { opens: "09:30", closes: "20:30" };
-  const whatsappNumber = "34672418216";
+  const whatsappNumber = "34627273118";
   const whatsappHref = `https://wa.me/${whatsappNumber}`;
   const telephone = `+${whatsappNumber}`;
   const instagramHref = "https://www.instagram.com/liztascon.nailspa/";
