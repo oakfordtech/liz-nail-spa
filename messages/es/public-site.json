@@ -2,7 +2,7 @@
   "PublicSite": {
     "metadata": {
       "title": "Manicura y pedicura en Barcelona · Liz Tascón Nail Spa",
-      "description": "Manicura y pedicura en la Sagrada Família, Barcelona. Consulta servicios, precios, horarios y cómo llegar a Liz Tascón Nail Spa."
+      "description": "Manicura, pedicura y diseño de uñas en el barrio de la Sagrada Família, Barcelona. Consulta los precios de Liz Tascón Nail Spa y agenda tu cita."
     },
     "business": {
       "name": "Liz Tascón",
@@ -26,94 +26,109 @@
     "hero": {
       "title": "Manicura y pedicura,",
       "emphasis": "un momento para ti.",
-      "description": "Esmaltado tradicional, semipermanente y diseño de uñas en el barrio de la Sagrada Família, Barcelona.",
-      "action": "Ver servicios y precios"
+      "description": "Esmaltado tradicional, semipermanente y diseños de uñas en el barrio de la Sagrada Família, Barcelona.",
+      "action": "Agenda tu cita"
     },
     "about": {
-      "eyebrow": "Sobre nosotros",
-      "title": "Tu salón de uñas,",
+      "eyebrow": "El salón",
+      "title": "Tu salón de uñas",
       "emphasis": "en Sagrada Família.",
-      "introduction": "En Liz Tascón Nail Spa cuidamos tus manos y pies con una atención cercana y personalizada. Te esperamos en Carrer dels Castillejos, Barcelona.",
+      "introduction": "En Liz Tascón Nail Spa te escuchamos y cuidamos cada detalle, desde la forma de tus uñas hasta el color del esmalte. Te esperamos en Carrer dels Castillejos, Barcelona.",
       "image": {
         "alt": "Fachada acristalada de Liz Tascón Nail Spa con rótulo iluminado y mesas de manicura en el interior"
       },
       "highlights": {
-        "rating": "Valoración en Google",
-        "reviews": "Opiniones en Google",
-        "location": "Sagrada Família"
+        "rating": "Así nos valoran en Google",
+        "experience": "Años de experiencia",
+        "location": "Dónde estamos"
       }
     },
     "services": {
-      "title": "Cuidado para manos",
-      "emphasis": "y pies.",
-      "description": "Descubre una selección de manicuras, pedicuras y packs. Opciones de esmaltado tradicional, semipermanente y alargamiento de uñas.",
+      "title": "Nuestros",
+      "emphasis": "servicios.",
       "categoryNavigationLabel": "Categorías de servicios",
-      "count": "{count, plural, one {# servicio} other {# servicios}}",
       "catalogTitle": "Servicios",
       "catalogEmphasis": "y precios.",
-      "catalogDescription": "Elige tu manicura, pedicura o pack y encuentra un momento para ti.",
+      "catalogDescription": "Explora nuestra carta completa y elige cómo quieres cuidar tus manos y pies.",
       "categories": {
-        "manicure": {
-          "name": "Manicura",
-          "description": "Esmaltado tradicional, semipermanente, base fortalecedora y alargamiento de uñas.",
-          "traditional": {
-            "name": "Manicura completa tradicional",
-            "description": "Esmalte clásico para dar color a tus uñas en una manicura completa."
-          },
-          "semipermanent": {
-            "name": "Manicura completa semipermanente",
-            "description": "Manicura completa con esmaltado semipermanente."
-          },
-          "strengthening": {
-            "name": "Manicura semipermanente + base fortalecedora",
-            "description": "Esmaltado semipermanente combinado con una base fortalecedora."
-          },
-          "extensions": {
-            "name": "Alargamiento de uñas · M",
-            "description": "Alargamiento de uñas en tamaño M."
-          }
-        },
         "pedicure": {
           "name": "Pedicura",
-          "description": "Opciones exprés y completas, con esmalte tradicional o semipermanente.",
-          "expressTraditional": {
-            "name": "Pedicura exprés tradicional",
-            "description": "Pedicura en modalidad exprés con esmaltado tradicional."
-          },
-          "traditional": {
-            "name": "Pedicura completa tradicional",
-            "description": "Pedicura completa con esmaltado tradicional."
-          },
-          "expressSemipermanent": {
-            "name": "Pedicura exprés semipermanente",
-            "description": "Pedicura en modalidad exprés con esmaltado semipermanente."
-          },
-          "semipermanent": {
-            "name": "Pedicura completa semipermanente",
-            "description": "Pedicura completa con esmaltado semipermanente."
+          "items": {
+            "expressTraditional": "Pedicura exprés tradicional",
+            "traditional": "Pedicura completa tradicional",
+            "expressSemipermanent": "Pedicura exprés semipermanente",
+            "semipermanent": "Pedicura completa semipermanente",
+            "cleaning": "Solo limpieza",
+            "removalCleaning": "Retirada de semipermanente + limpieza básica",
+            "removal": "Retirada de semipermanente en pies"
+          }
+        },
+        "manicure": {
+          "name": "Manicura",
+          "items": {
+            "expressTraditional": "Manicura exprés tradicional",
+            "traditional": "Manicura completa tradicional",
+            "expressSemipermanent": "Manicura exprés semipermanente",
+            "semipermanent": "Manicura completa semipermanente",
+            "strengthening": "Manicura completa semipermanente + base fortalecedora",
+            "removalCleaning": "Retirada de semipermanente + limpieza básica",
+            "removal": "Retirada de semipermanente en manos"
+          }
+        },
+        "extensions": {
+          "name": "Esculpido",
+          "items": {
+            "long": "Alargamiento de uñas · L",
+            "medium": "Alargamiento de uñas · M",
+            "refill": "Relleno building",
+            "removalCleaning": "Retirada de acrílico + limpieza básica",
+            "levelling": "Nivelación de uñas",
+            "removal": "Retirada de gel o acrílico"
+          }
+        },
+        "men": {
+          "name": "Hombres",
+          "items": {
+            "traditionalManicure": "Manicura tradicional para hombre",
+            "traditionalPedicure": "Pedicura tradicional para hombre",
+            "semipermanentManicure": "Manicura semipermanente para hombre",
+            "semipermanentPedicure": "Pedicura semipermanente para hombre"
           }
         },
         "packs": {
           "name": "Packs",
-          "imageAlt": "Manicura y pedicura francesa coordinadas sobre lino de color crema",
-          "description": "Packs de manicura y pedicura, con opciones de uñas nuevas o relleno.",
-          "traditional": {
-            "name": "Manicura y pedicura completas · tradicional",
-            "description": "Manicura y pedicura completas con esmalte tradicional."
-          },
-          "semipermanent": {
-            "name": "Manicura y pedicura completas · semipermanente",
-            "description": "Manicura y pedicura completas con esmaltado semipermanente."
-          },
-          "extensions": {
-            "name": "Uñas nuevas + pedicura semipermanente",
-            "description": "Un servicio de uñas nuevas combinado con pedicura semipermanente."
-          },
-          "refill": {
-            "name": "Relleno + pedicura semipermanente",
-            "description": "Relleno de uñas combinado con pedicura semipermanente."
+          "items": {
+            "polishTraditional": "Solo esmaltado tradicional de manos y pies",
+            "polishSemipermanent": "Solo esmaltado semipermanente de manos y pies",
+            "traditional": "Manicura y pedicura completas con esmaltado tradicional",
+            "semipermanent": "Manicura y pedicura completas con esmaltado semipermanente",
+            "extensionsTraditional": "Uñas nuevas + pedicura tradicional",
+            "extensions": "Uñas nuevas + pedicura semipermanente",
+            "levellingTraditional": "Nivelación + pedicura tradicional",
+            "levellingSemipermanent": "Nivelación + pedicura semipermanente",
+            "refill": "Relleno + pedicura semipermanente",
+            "refillTraditional": "Relleno + pedicura tradicional"
+          }
+        },
+        "extras": {
+          "name": "Extras",
+          "items": {
+            "fungal": "Tratamiento de hongo",
+            "repair": "Reparación de uña rota",
+            "french": "Acabado francés",
+            "catEye": "Efecto ojo de gato",
+            "babyBoomer": "Baby boomer",
+            "gems": "Pedrería",
+            "freehand": "Diseños a mano alzada",
+            "effects": "Efectos"
           }
         }
+      },
+      "allServices": "Ver carta completa",
+      "variablePrice": "Consúltanos",
+      "metadata": {
+        "title": "Precios de manicura y pedicura en Barcelona · Liz Tascón Nail Spa",
+        "description": "Consulta los precios de manicura, pedicura, esmaltado semipermanente y esculpido de uñas en Liz Tascón Nail Spa, Barcelona. Pide cita por WhatsApp."
       }
     },
     "gallery": {
@@ -131,13 +146,13 @@
       }
     },
     "closing": {
-      "title": "Tu próxima cita,",
-      "emphasis": "un momento para ti.",
-      "description": "Escríbenos por WhatsApp y acordamos el servicio, el día y la hora.",
-      "action": "Agenda tu cita"
+      "title": "Hablemos de",
+      "emphasis": "tu próxima cita.",
+      "description": "Cuéntanos qué tienes en mente y buscamos un horario que te vaya bien.",
+      "action": "Agendar por WhatsApp"
     },
     "footer": {
-      "description": "Salón de uñas en la Sagrada Família, Barcelona. Manicura, pedicura y diseño de uñas.",
+      "description": "Manicura, pedicura y diseño de uñas.",
       "menuLabel": "Explora",
       "socialLabel": "Contacto",
       "copyright": "© {year} Liz Tascón Nail Spa",
@@ -147,6 +162,33 @@
       "social": {
         "instagram": "Instagram",
         "whatsapp": "WhatsApp"
+      }
+    },
+    "testimonials": {
+      "title": "Así se vive",
+      "emphasis": "una cita en Liz.",
+      "action": "Ver todas",
+      "items": {
+        "complete": {
+          "quote": "Liz me ha dejado las uñas perfectas! Es muy cuidadosa y precisa!",
+          "service": "Esculpido",
+          "imageAlt": "Uñas largas stiletto con diseño blanco, burdeos y detalles dorados"
+        },
+        "care": {
+          "quote": "El mejor sitio para consentirte y cuidar la estética de una manicura y pedicura.",
+          "service": "Hombres",
+          "imageAlt": "Manicura masculina en uñas cortas con acabado natural brillante"
+        },
+        "semipermanent": {
+          "quote": "Me hice un trabajo de pedicuria y manos completo semipermanente […] Estoy muy feliz!",
+          "service": "Packs",
+          "imageAlt": "Manicura y pedicura con base nude y puntas rojas coordinadas"
+        },
+        "result": {
+          "quote": "Se nota el cuidado y la dedicación que ponen en su trabajo. Sin duda, me quedo con este sitio.",
+          "service": "Manicura",
+          "imageAlt": "Uñas blancas cuadradas con brillo plateado y detalles de corazones"
+        }
       }
     }
   }

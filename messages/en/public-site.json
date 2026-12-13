@@ -2,7 +2,7 @@
   "PublicSite": {
     "metadata": {
       "title": "Manicures and pedicures in Barcelona · Liz Tascón Nail Spa",
-      "description": "Manicures and pedicures in Sagrada Família, Barcelona. Explore services, prices, opening hours and directions to Liz Tascón Nail Spa."
+      "description": "Manicures, pedicures and nail art in Barcelona’s Sagrada Família neighbourhood. Explore prices and book an appointment at Liz Tascón Nail Spa."
     },
     "business": {
       "name": "Liz Tascón",
@@ -21,99 +21,114 @@
       "about": "The salon",
       "services": "Services",
       "visit": "Visit us",
-      "action": "Book your appointment"
+      "action": "Book an appointment"
     },
     "hero": {
       "title": "Manicures and pedicures,",
-      "emphasis": "a moment for you.",
+      "emphasis": "a little time for yourself.",
       "description": "Classic polish, gel polish and nail art in Barcelona’s Sagrada Família neighbourhood.",
-      "action": "View services and prices"
+      "action": "Book an appointment"
     },
     "about": {
-      "eyebrow": "About us",
-      "title": "Your nail salon,",
+      "eyebrow": "The salon",
+      "title": "Your nail salon",
       "emphasis": "in Sagrada Família.",
-      "introduction": "At Liz Tascón Nail Spa, we care for your hands and feet with friendly, personal service. Find us on Carrer dels Castillejos, Barcelona.",
+      "introduction": "At Liz Tascón Nail Spa, we listen to what you want and take care of every detail, from the shape of your nails to the colour of your polish. You’ll find us on Carrer dels Castillejos in Barcelona.",
       "image": {
         "alt": "Glass-fronted Liz Tascón Nail Spa with an illuminated sign and manicure tables inside"
       },
       "highlights": {
-        "rating": "Google rating",
-        "reviews": "Google reviews",
-        "location": "Sagrada Família"
+        "rating": "How clients rate us on Google",
+        "experience": "Years of experience",
+        "location": "Where to find us"
       }
     },
     "services": {
-      "title": "Care for hands",
-      "emphasis": "and feet.",
-      "description": "Explore a selection of manicures, pedicures and packages, with classic polish, gel polish and nail extension options.",
+      "title": "Our",
+      "emphasis": "services.",
       "categoryNavigationLabel": "Service categories",
-      "count": "{count, plural, one {# service} other {# services}}",
       "catalogTitle": "Services",
       "catalogEmphasis": "and prices.",
-      "catalogDescription": "Choose a manicure, pedicure or package and make time for yourself.",
+      "catalogDescription": "Explore our full menu and choose how you’d like to care for your hands and feet.",
       "categories": {
-        "manicure": {
-          "name": "Manicure",
-          "description": "Classic polish, gel polish, strengthening bases and nail extensions.",
-          "traditional": {
-            "name": "Full classic manicure",
-            "description": "Classic nail polish for a touch of colour in a full manicure."
-          },
-          "semipermanent": {
-            "name": "Full gel polish manicure",
-            "description": "A full manicure finished with gel polish."
-          },
-          "strengthening": {
-            "name": "Gel polish manicure + strengthening base",
-            "description": "Gel polish combined with a strengthening base."
-          },
-          "extensions": {
-            "name": "Nail extensions · M",
-            "description": "Nail extensions in size M."
+        "pedicure": {
+          "name": "Pedicures",
+          "items": {
+            "expressTraditional": "Express classic pedicure",
+            "traditional": "Full classic pedicure",
+            "expressSemipermanent": "Express gel polish pedicure",
+            "semipermanent": "Full gel polish pedicure",
+            "cleaning": "Cleaning only",
+            "removalCleaning": "Gel polish removal + basic cleaning",
+            "removal": "Gel polish removal on feet"
           }
         },
-        "pedicure": {
-          "name": "Pedicure",
-          "description": "Express and full pedicures, with classic polish or gel polish.",
-          "expressTraditional": {
-            "name": "Express classic pedicure",
-            "description": "An express pedicure finished with classic nail polish."
-          },
-          "traditional": {
-            "name": "Full classic pedicure",
-            "description": "A full pedicure finished with classic nail polish."
-          },
-          "expressSemipermanent": {
-            "name": "Express gel polish pedicure",
-            "description": "An express pedicure finished with gel polish."
-          },
-          "semipermanent": {
-            "name": "Full gel polish pedicure",
-            "description": "A full pedicure finished with gel polish."
+        "manicure": {
+          "name": "Manicures",
+          "items": {
+            "expressTraditional": "Express classic manicure",
+            "traditional": "Full classic manicure",
+            "expressSemipermanent": "Express gel polish manicure",
+            "semipermanent": "Full gel polish manicure",
+            "strengthening": "Full gel polish manicure + strengthening base",
+            "removalCleaning": "Gel polish removal + basic cleaning",
+            "removal": "Gel polish removal on hands"
+          }
+        },
+        "extensions": {
+          "name": "Nail extensions & sculpting",
+          "items": {
+            "long": "Nail extensions · L",
+            "medium": "Nail extensions · M",
+            "refill": "Builder refill",
+            "removalCleaning": "Acrylic removal + basic cleaning",
+            "levelling": "Nail levelling",
+            "removal": "Gel or acrylic removal"
+          }
+        },
+        "men": {
+          "name": "Men’s services",
+          "items": {
+            "traditionalManicure": "Classic manicure for men",
+            "traditionalPedicure": "Classic pedicure for men",
+            "semipermanentManicure": "Gel polish manicure for men",
+            "semipermanentPedicure": "Gel polish pedicure for men"
           }
         },
         "packs": {
           "name": "Packages",
-          "imageAlt": "Matching French manicure and pedicure on cream linen",
-          "description": "Manicure and pedicure packages, including new nail set and refill options.",
-          "traditional": {
-            "name": "Full manicure + pedicure · classic polish",
-            "description": "A full manicure and pedicure with classic nail polish."
-          },
-          "semipermanent": {
-            "name": "Full manicure + pedicure · gel polish",
-            "description": "A full manicure and pedicure with gel polish."
-          },
-          "extensions": {
-            "name": "New nail set + gel polish pedicure",
-            "description": "A new nail set combined with a gel polish pedicure."
-          },
-          "refill": {
-            "name": "Nail refill + gel polish pedicure",
-            "description": "A nail refill combined with a gel polish pedicure."
+          "items": {
+            "polishTraditional": "Classic polish only · hands and feet",
+            "polishSemipermanent": "Gel polish only · hands and feet",
+            "traditional": "Full classic manicure and pedicure",
+            "semipermanent": "Full gel polish manicure and pedicure",
+            "extensionsTraditional": "New nails + classic pedicure",
+            "extensions": "New nails + gel polish pedicure",
+            "levellingTraditional": "Nail levelling + classic pedicure",
+            "levellingSemipermanent": "Nail levelling + gel polish pedicure",
+            "refill": "Refill + gel polish pedicure",
+            "refillTraditional": "Refill + classic pedicure"
+          }
+        },
+        "extras": {
+          "name": "Extras",
+          "items": {
+            "fungal": "Fungal nail treatment",
+            "repair": "Broken nail repair",
+            "french": "French finish",
+            "catEye": "Cat-eye effect",
+            "babyBoomer": "Baby boomer",
+            "gems": "Rhinestones",
+            "freehand": "Freehand nail art",
+            "effects": "Effects"
           }
         }
+      },
+      "allServices": "View full menu",
+      "variablePrice": "Ask us",
+      "metadata": {
+        "title": "Manicure and pedicure prices in Barcelona · Liz Tascón Nail Spa",
+        "description": "Check prices for manicures, pedicures, gel polish and sculpted nails at Liz Tascón Nail Spa in Barcelona. Book an appointment via WhatsApp."
       }
     },
     "gallery": {
@@ -131,13 +146,13 @@
       }
     },
     "closing": {
-      "title": "Your next appointment,",
-      "emphasis": "a moment for you.",
-      "description": "Message us on WhatsApp to arrange your service, day and time.",
-      "action": "Book your appointment"
+      "title": "Let’s talk about",
+      "emphasis": "your next appointment.",
+      "description": "Tell us what you have in mind and we’ll find a time that works for you.",
+      "action": "Book via WhatsApp"
     },
     "footer": {
-      "description": "Nail salon in Sagrada Família, Barcelona. Manicures, pedicures and nail art.",
+      "description": "Manicures, pedicures and nail art.",
       "menuLabel": "Explore",
       "socialLabel": "Get in touch",
       "copyright": "© {year} Liz Tascón Nail Spa",
@@ -147,6 +162,33 @@
       "social": {
         "instagram": "Instagram",
         "whatsapp": "WhatsApp"
+      }
+    },
+    "testimonials": {
+      "title": "What our",
+      "emphasis": "clients say.",
+      "action": "View all",
+      "items": {
+        "complete": {
+          "quote": "Liz me ha dejado las uñas perfectas! Es muy cuidadosa y precisa!",
+          "service": "Nail extensions & sculpting",
+          "imageAlt": "Long stiletto nails with white, burgundy and gold details"
+        },
+        "care": {
+          "quote": "El mejor sitio para consentirte y cuidar la estética de una manicura y pedicura.",
+          "service": "Men’s services",
+          "imageAlt": "Men’s manicure on short nails with a glossy natural finish"
+        },
+        "semipermanent": {
+          "quote": "Me hice un trabajo de pedicuria y manos completo semipermanente […] Estoy muy feliz!",
+          "service": "Packages",
+          "imageAlt": "Matching nude manicure and pedicure with red tips"
+        },
+        "result": {
+          "quote": "Se nota el cuidado y la dedicación que ponen en su trabajo. Sin duda, me quedo con este sitio.",
+          "service": "Manicures",
+          "imageAlt": "Square white nails with silver glitter and heart details"
+        }
       }
     }
   }

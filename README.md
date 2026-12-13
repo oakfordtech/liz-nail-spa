@@ -1,8 +1,9 @@
 # Liz Tascón landing
 
 Standalone public landing for Liz Tascón Nail Spa while Vinna's appointment
-workflow is developed. Spanish is served directly at `/`; English is at `/en/`.
-The accepted content, services/prices, photographs, logos, Nailora styles and
+workflow is developed. Spanish is served directly at `/`; English is at `/en/`. The full service menu
+is at `/servicios/` and `/en/services/`, linked from the landing category cards.
+The business content, owner-supplied service menu, photographs, logos, Nailora styles and
 Oakford attribution were copied from Vinna's current working tree.
 
 Vinna is retained unchanged. This repository is an independent snapshot, not a
@@ -64,12 +65,14 @@ artifacts, peer patches and Vinna's history are excluded.
 Images use the existing WebP/SVG files directly because there is no image server
 in a static export. Fonts keep the same Next.js self-hosted font integration;
 the build downloads them, but visitors fetch the built font files from the site.
-Only assets referenced by the landing and its business favicon are included.
+Unused originals are kept in `assets/liz-tascon/`, outside the exported `public/` directory.
 
 ## Content and checks
 
 - `messages/es` and `messages/en`: accepted business copy and interface labels.
-- `lib/public-site/fixtures/liz-tascon.ts`: business content, prices, assets and links.
+- `lib/public-site/fixtures/liz-tascon.ts`: business content, assets and links.
+- `lib/public-site/fixtures/liz-tascon-services.ts`: service order and prices in euros.
+- `lib/public-site/routes.ts`: public paths for navigation, metadata and the sitemap.
 - `components/public-site/nailora`: the retained presentation and interactions.
 - `lib/seo.ts`, `app/robots.ts`, `app/sitemap.ts`: build-time publication metadata.
 

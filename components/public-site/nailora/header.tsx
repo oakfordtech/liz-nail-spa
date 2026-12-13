@@ -75,7 +75,7 @@ export function NailoraHeader({ business, navigation }: HeaderProps) {
       ) : null}
       <div className={styles.container}>
         <div className={styles.headerContent}>
-          <NailoraBrand business={business} />
+          <NailoraBrand business={business} href={navigation.homeHref} />
           <nav
             className={styles.desktopNavigation}
             aria-label={navigation.label}
@@ -87,7 +87,7 @@ export function NailoraHeader({ business, navigation }: HeaderProps) {
             ))}
           </nav>
           <a
-            className={`${styles.secondaryAction} ${styles.headerAction}`}
+            className={`${styles.primaryAction} ${styles.headerAction}`}
             href={navigation.action.href}
           >
             <NailoraActionLabel label={navigation.action.label} />
@@ -120,7 +120,7 @@ export function NailoraHeader({ business, navigation }: HeaderProps) {
             </a>
           ))}
           <a
-            className={`${styles.secondaryAction} ${styles.headerAction}`}
+            className={`${styles.primaryAction} ${styles.headerAction}`}
             href={navigation.action.href}
             onClick={() => setMenuOpen(false)}
           >

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, globSync, readFileSync } from "node:fs";
 import { test } from "node:test";
+import { servicePrices } from "../../lib/public-site/fixtures/liz-tascon-services.ts";
 
 const root = new URL("../../", import.meta.url);
 const origin = process.env.SITE_URL
@@ -9,9 +10,29 @@ const origin = process.env.SITE_URL
 const indexable = Boolean(origin) && process.env.VERCEL_ENV !== "preview";
 const text = (html) =>
   html
-    .replace(/<[^>]*>/g, " ")
+    .replace(/<[^>]*>/g, "")
     .replace(/\s+/g, " ")
     .trim();
+
+test("local SVGs used by inline styles and stylesheets are exported", () => {
+  const out = new URL("out/", root);
+  const icons = new Set();
+  for (const file of globSync("**/*.{html,css}", { cwd: out })) {
+    const source = readFileSync(new URL(file, out), "utf8").replaceAll(
+      "&quot;",
+      '"',
+    );
+    for (const [, path] of source.matchAll(
+      /url\(["']?(\/[^"')]+\.svg)["']?\)/g,
+    ))
+      icons.add(path);
+  }
+  assert.ok(icons.has("/businesses/liz-tascon/logo-combinado.svg"));
+  assert.ok(icons.has("/templates/nailora/decorations/heart.svg"));
+  assert.ok(icons.has("/templates/nailora/decorations/manicura.svg"));
+  for (const path of icons)
+    assert.ok(existsSync(new URL(`out${path}`, root)), path);
+});
 
 for (const locale of ["es", "en"]) {
   test(`${locale}: the static export contains the public landing and its assets`, () => {
@@ -31,7 +52,11 @@ for (const locale of ["es", "en"]) {
       `${messages.hero.title} ${messages.hero.emphasis}`,
     );
     assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
-    assert.equal([...html.matchAll(/<h4\b/g)].length, 12);
+    assert.equal([...html.matchAll(/<h4\b/g)].length, 0);
+    assert.match(
+      html,
+      new RegExp(`href="${locale === "es" ? "/servicios/" : "/en/services/"}"`),
+    );
     assert.ok(html.includes(messages.metadata.description));
     assert.doesNotMatch(
       html,
@@ -57,10 +82,21 @@ for (const locale of ["es", "en"]) {
       html,
       /<link rel="icon" href="\/favicon\.png"[^>]*type="image\/png"[^>]*sizes="192x192"/,
     );
-    const icon = readFileSync(new URL("out/favicon.png", root));
-    assert.equal(icon.toString("hex", 0, 8), "89504e470d0a1a0a");
-    assert.equal(icon.readUInt32BE(16), 192);
-    assert.equal(icon.readUInt32BE(20), 192);
+    const svg = "/templates/nailora/decorations/liz-tascon-favicon.svg";
+    assert.ok(html.includes(`rel="icon" href="${svg}" type="image/svg+xml"`));
+    assert.ok(existsSync(new URL(`out${svg}`, root)));
+    assert.ok(
+      html.includes('rel="apple-touch-icon" href="/apple-touch-icon.png"'),
+    );
+    for (const [file, size] of [
+      ["favicon.png", 192],
+      ["apple-touch-icon.png", 180],
+    ]) {
+      const icon = readFileSync(new URL(`out/${file}`, root));
+      assert.equal(icon.toString("hex", 0, 8), "89504e470d0a1a0a");
+      assert.equal(icon.readUInt32BE(16), size);
+      assert.equal(icon.readUInt32BE(20), size);
+    }
     assert.match(
       html,
       indexable
@@ -110,9 +146,77 @@ test("the sitemap and crawler policy match the configured publication mode", () 
   if (indexable) {
     assert.ok(sitemap.includes(`<loc>${origin}/</loc>`));
     assert.ok(sitemap.includes(`<loc>${origin}/en/</loc>`));
+    assert.ok(sitemap.includes(`<loc>${origin}/servicios/</loc>`));
+    assert.ok(sitemap.includes(`<loc>${origin}/en/services/</loc>`));
     assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`));
   } else {
     assert.doesNotMatch(sitemap, /<loc>/);
     assert.doesNotMatch(robots, /Sitemap:/);
   }
 });
+
+for (const locale of ["es", "en"]) {
+  test(`${locale}: the exported service page has all categories, prices and working destinations`, () => {
+    const path = locale === "es" ? "/servicios/" : "/en/services/";
+    const homePath = locale === "es" ? "/" : "/en/";
+    const html = readFileSync(new URL(`out${path}index.html`, root), "utf8");
+    const { PublicSite: messages } = JSON.parse(
+      readFileSync(
+        new URL(`messages/${locale}/public-site.json`, root),
+        "utf8",
+      ),
+    );
+    assert.match(html, new RegExp(`<html[^>]*lang="${locale}"`));
+    assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
+    assert.equal([...html.matchAll(/<h3\b/g)].length, 42);
+    assert.equal(
+      text(html.match(/<h1\b[^>]*>(.*?)<\/h1>/s)[1]),
+      `${messages.services.catalogTitle} ${messages.services.catalogEmphasis}`,
+    );
+    assert.doesNotMatch(html, /categoryGallery|categoryPhotoCard/);
+    assert.ok(html.includes(messages.services.metadata.title));
+    assert.ok(html.includes(messages.services.metadata.description));
+    const currency = new Intl.NumberFormat(locale, {
+      style: "currency",
+      currency: "EUR",
+    });
+    for (const [category, prices] of Object.entries(servicePrices)) {
+      const group = html
+        .split(`id="catalog-${category}"`)[1]
+        ?.split("</section>")[0];
+      assert.ok(group, category);
+      const names = messages.services.categories[category].items;
+      assert.deepEqual(Object.keys(names).sort(), Object.keys(prices).sort());
+      const rows = [...group.matchAll(/<li\b[^>]*>(.*?)<\/li>/gs)];
+      assert.deepEqual(
+        rows.map(([, row]) => row.split("</h3>").map(text)),
+        Object.entries(prices).map(([key, amount]) => {
+          const price =
+            amount === null
+              ? messages.services.variablePrice
+              : currency.format(amount);
+          return [names[key], text(price)];
+        }),
+        category,
+      );
+    }
+    assert.ok(html.includes(`href="${homePath}#services"`));
+    const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+    for (const [, anchor] of html.matchAll(/href="#([^"]+)"/g))
+      assert.ok(ids.has(anchor), anchor);
+    for (const [, src] of html.matchAll(/<img\b[^>]*src="([^"]+)"/g))
+      assert.ok(existsSync(new URL(`out${src}`, root)), src);
+    if (origin) {
+      assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`));
+      assert.ok(html.includes(`hrefLang="es" href="${origin}/servicios/"`));
+      assert.ok(html.includes(`hrefLang="en" href="${origin}/en/services/"`));
+    }
+    assert.match(
+      html,
+      indexable
+        ? /name="robots" content="index, follow"/
+        : /name="robots" content="noindex, follow"/,
+    );
+    assert.doesNotMatch(html, /\/site-preview|convex\.cloud|<details\b/);
+  });
+}

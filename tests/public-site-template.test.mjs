@@ -18,6 +18,45 @@ const render = (content) =>
   renderPublicSite(createElement(NailoraSite, { content }));
 
 for (const locale of ["es", "en"]) {
+  test(`${locale}: booking, catalogue and text links have distinct roles`, () =>
+    withPublicSiteLocale(locale, async () => {
+      const content = await getLizTasconFixture();
+      const html = render(content);
+      const hero = html.slice(
+        html.indexOf('id="site-title"'),
+        html.indexOf('id="gallery"'),
+      );
+      assert.equal(content.hero.action.href, content.closing.action.href);
+      assert.equal(content.navigation.action.href, content.closing.action.href);
+      assert.match(hero, /class="[^"]*\bprimaryAction actionWithIcon"/);
+      assert.ok(hero.includes(`href="${content.hero.action.href}"`));
+      assert.doesNotMatch(hero, /class="textAction"/);
+      const overview = html.slice(
+        html.indexOf('id="services"'),
+        html.indexOf('id="testimonials"'),
+      );
+      assert.match(overview, /class="[^"]*\bsecondaryAction\s*"/);
+      assert.doesNotMatch(overview, /class="actionIcon"/);
+      const label = content.services.pageAction.label;
+      assert.ok(
+        overview.includes(
+          `<span class="actionLabel"><span>${label}</span><span aria-hidden="true">${label}</span></span>`,
+        ),
+      );
+      const closing = html.slice(
+        html.indexOf('aria-labelledby="closing-title"'),
+        html.indexOf("</main>"),
+      );
+      assert.match(closing, /class="[^"]*\binverseAction actionWithIcon"/);
+      const footer = html.slice(html.indexOf("<footer"));
+      assert.doesNotMatch(footer, /class="secondaryAction|class="actionLabel"/);
+      assert.match(footer, /<address><a class="footerAddressLink"/);
+      assert.ok(footer.includes(`href="${content.footer.action.href}"`));
+      assert.ok(footer.includes(`aria-label="${content.footer.action.label}:`));
+      assert.doesNotMatch(footer, /class="textAction"/);
+      assert.doesNotMatch(html, /callPulse|href="tel:/);
+    }));
+
   test(`${locale}: the complete template preserves navigation and fixed platform credit`, () =>
     withPublicSiteLocale(locale, async () => {
       const content = await getLizTasconFixture();
@@ -53,8 +92,8 @@ for (const locale of ["es", "en"]) {
       assert.ok(html.includes(content.business.name));
       assert.match(html, /id="site-title"/);
       assert.match(html, /id="about-title"/);
-      assert.match(html, /id="catalog-title"/);
-      assert.ok(html.includes(content.services.catalogDescription));
+      assert.doesNotMatch(html, /id="catalog-title"/);
+      assert.ok(html.includes(content.services.pageAction.href));
       assert.match(html, /id="closing-title"/);
       assert.equal([...html.matchAll(/<main\b/g)].length, 1);
       assert.equal([...html.matchAll(/<footer\b/g)].length, 1);
@@ -64,14 +103,7 @@ for (const locale of ["es", "en"]) {
       assert.ok(html.indexOf("</main>") < html.indexOf("<footer"));
       assert.match(html, /href="https:\/\/www.oakford.tech\/"/);
       assert.match(html, /fill="currentColor"/);
-      assert.equal(
-        [...html.matchAll(/class="servicePrice"/g)].length,
-        content.services.categories.reduce(
-          (count, category) =>
-            count + category.items.filter((item) => item.price).length,
-          0,
-        ),
-      );
+      assert.equal([...html.matchAll(/class="servicePrice"/g)].length, 0);
       assert.equal([...html.matchAll(/class="brandLogo"/g)].length, 2);
       assert.match(html, /href="https:\/\/wa\.me\/34672418216"/);
       assert.match(html, />WhatsApp<\/a>/);
@@ -120,7 +152,7 @@ for (const locale of ["es", "en"]) {
         html,
         /class="servicePrice"|<address>|class="infoBar"/,
       );
-      assert.equal([...html.matchAll(/class="serviceItem"/g)].length, 1);
+      assert.equal([...html.matchAll(/class="serviceItem"/g)].length, 0);
       assert.equal([...html.matchAll(/class="gallerySlide"/g)].length, 1);
     }));
 
@@ -146,33 +178,43 @@ for (const locale of ["es", "en"]) {
       assert.doesNotMatch(html, /class="(?:footerGrid|footerDetail|infoBar)"/);
     }));
 
-  test(`${locale}: the floating call uses the business phone and is omitted without it`, () =>
+  test(`${locale}: the floating WhatsApp link uses its own business destination and is optional`, () =>
     withPublicSiteLocale(locale, async () => {
       const content = await getLizTasconFixture();
       const business = {
         ...content.business,
         name: "Test salon",
         telephone: "+442079460123",
+        whatsappHref: "https://wa.me/442079460124",
       };
       const html = render({ ...content, business });
-      assert.match(html, /href="tel:\+442079460123"/);
+      const control = html.slice(
+        html.indexOf('class="whatsappButtonContainer"'),
+      );
+      assert.match(control, /href="https:\/\/wa\.me\/442079460124"/);
+      assert.match(
+        control,
+        /<span class="whatsappPulse" aria-hidden="true"><\/span>/,
+      );
       assert.ok(
-        html.includes(
-          `aria-label="${locale === "es" ? "Llamar a" : "Call"} Test salon"`,
+        control.includes(
+          `aria-label="${locale === "es" ? "Escribir a Test salon por WhatsApp" : "Message Test salon on WhatsApp"}"`,
         ),
       );
-      assert.doesNotMatch(html, /href="tel:\+34672418216"/);
+      assert.doesNotMatch(control, /href="tel:|wa\.me\/442079460123/);
+      const withoutWhatsApp = render({
+        ...content,
+        business: { ...business, whatsappHref: undefined },
+      });
+      assert.doesNotMatch(withoutWhatsApp, /class="whatsappButtonContainer"/);
       const withoutPhone = render({
         ...content,
         business: { ...business, telephone: undefined },
       });
-      assert.doesNotMatch(
-        withoutPhone,
-        /href="tel:|class="callButtonContainer"/,
-      );
+      assert.match(withoutPhone, /class="whatsappButtonContainer"/);
     }));
 
-  test(`${locale}: About renders sourced highlights above its photo and supports no highlights`, () =>
+  test(`${locale}: About renders ordered non-interactive highlights above its photo and supports no highlights`, () =>
     withPublicSiteLocale(locale, async () => {
       const content = await getLizTasconFixture();
       const html = render(content);
@@ -185,8 +227,13 @@ for (const locale of ["es", "en"]) {
       for (const highlight of content.about.highlights) {
         assert.ok(about.includes(highlight.value));
         assert.ok(about.includes(highlight.label));
-        assert.ok(about.includes(`href="${highlight.href}"`));
       }
+      assert.deepEqual(
+        content.about.highlights.map((highlight) => highlight.icon),
+        ["location", "experience", "rating"],
+      );
+      assert.ok(about.includes("+10"));
+      assert.doesNotMatch(about, /<a\b/);
       assert.ok(
         about.indexOf('class="aboutHighlights"') < about.indexOf("<figure"),
       );
@@ -231,12 +278,12 @@ for (const locale of ["es", "en"]) {
       for (const slot of [
         "navigation",
         "hero",
-        "catalogue",
+        "services",
         "closing",
         "footer",
       ]) {
         const action = { label: `Action ${slot}`, href: `/test-${slot}` };
-        if (slot === "catalogue") content.services.catalogAction = action;
+        if (slot === "services") content.services.pageAction = action;
         else content[slot] = { ...content[slot], action };
       }
       const html = render(content);
@@ -246,8 +293,8 @@ for (const locale of ["es", "en"]) {
           html.indexOf('id="site-title"'),
           html.indexOf('id="gallery"'),
         ),
-        catalogue: html.slice(
-          html.indexOf('id="catalog-title"'),
+        services: html.slice(
+          html.indexOf('id="services"'),
           html.indexOf('aria-labelledby="closing-title"'),
         ),
         closing: html.slice(
@@ -266,7 +313,7 @@ for (const locale of ["es", "en"]) {
       }
     }));
 
-  test(`${locale}: the catalogue omits service descriptions and resolves optional preview images`, () =>
+  test(`${locale}: the catalogue renders names and optional prices without service photos or descriptions`, () =>
     withPublicSiteLocale(locale, async () => {
       const content = await getLizTasconFixture();
       const category = content.services.categories[0];
@@ -301,9 +348,7 @@ for (const locale of ["es", "en"]) {
       assert.ok(html.includes("9 €"));
       assert.ok(html.includes("12 €"));
       assert.doesNotMatch(html, /Description kept in data/);
-      assert.ok(html.includes(`src="${image.src}"`));
-      assert.ok(html.includes(`src="${category.image.src}"`));
-      assert.equal([...html.matchAll(/alt=""/g)].length, 2);
+      assert.doesNotMatch(html, /<img\b|servicePreview/);
       const withoutImages = renderPublicSite(
         createElement(NailoraServiceCatalog, {
           services: {
@@ -365,27 +410,50 @@ for (const locale of ["es", "en"]) {
         [...html.matchAll(new RegExp(`data-entrance="${profile}"`, "g"))]
           .length;
       assert.equal(count("hero"), 1);
-      assert.equal(count("heading"), 3);
-      assert.equal(count("category"), content.services.categories.length);
-      assert.equal(count("block"), content.services.categories.length + 2);
+      assert.equal(count("section"), 4);
+      assert.equal(count("heading"), 0);
+      assert.equal(count("category"), 0);
+      assert.equal(count("block"), 0);
+      assert.equal(count("ornaments"), 0);
+      assert.doesNotMatch(
+        html.slice(html.indexOf("<footer")),
+        /data-entrance=/,
+      );
+      const overview = html.slice(
+        html.indexOf('id="services"'),
+        html.indexOf('id="testimonials"'),
+      );
+      assert.equal([...overview.matchAll(/data-entrance=/g)].length, 1);
+      const closing = html.slice(
+        html.indexOf('aria-labelledby="closing-title"'),
+        html.indexOf("</main>"),
+      );
+      assert.equal([...closing.matchAll(/data-entrance=/g)].length, 1);
+      assert.match(closing, /class="closingPanel" data-entrance="section"/);
       assert.equal(
         [...html.matchAll(/data-entrance-part="image"/g)].length,
         content.gallery.images.length,
       );
       assert.equal(
         [...html.matchAll(/data-entrance-part="ornament"/g)].length,
-        3,
+        6,
       );
       assert.doesNotMatch(
         html,
         /data-entry-ready|data-entered|data-entry-immediate/,
       );
-      for (const category of content.services.categories)
-        for (const item of category.items) assert.ok(html.includes(item.name));
+      for (const category of content.services.categories) {
+        assert.ok(html.includes(renderPublicSite(category.name)));
+        assert.ok(
+          html.includes(
+            `${content.services.pageAction.href}#catalog-${category.id}`,
+          ),
+        );
+      }
       assert.doesNotMatch(
         html.slice(0, html.indexOf("</header>")),
         /data-entrance=/,
       );
-      assert.match(html, /href="tel:/);
+      assert.match(html, /class="whatsappButtonContainer"/);
     }));
 }

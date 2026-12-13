@@ -1,7 +1,6 @@
 import type { PublicSiteContent } from "@/lib/public-site/types";
 import { OakfordCredit } from "../oakford-credit";
 import { NailoraBrand } from "./brand";
-import { NailoraActionLabel } from "./action";
 import { NailoraFooterDetails } from "./footer-details";
 import styles from "./site.module.css";
 
@@ -12,28 +11,30 @@ export function NailoraFooter({
 }: Pick<PublicSiteContent, "business" | "navigation" | "footer">) {
   return (
     <footer
-      data-entrance="block"
       id="visit"
       aria-labelledby="footer-title"
-      className={styles.footer}
+      className={`${styles.container} ${styles.footerShell}`}
     >
-      <div className={styles.container}>
+      <div className={styles.footer}>
         <div className={styles.footerLayout}>
           <div className={styles.footerIdentity}>
             <NailoraBrand
               id="footer-title"
+              href={navigation.homeHref}
 
               business={business}
               logo={business.logo?.footer}
             />
             <p>{footer.description}</p>
             <NailoraFooterDetails business={business} footer={footer} />
-            <a
-              className={`${styles.secondaryAction} ${styles.footerAction}`}
-              href={footer.action.href}
-            >
-              <NailoraActionLabel label={footer.action.label} />
-            </a>
+            {!business.address ? (
+              <a
+                className={`${styles.textAction} ${styles.footerAction}`}
+                href={footer.action.href}
+              >
+                {footer.action.label}
+              </a>
+            ) : null}
           </div>
           <nav aria-labelledby="footer-menu-title">
             <h2 id="footer-menu-title">{footer.menuLabel}</h2>

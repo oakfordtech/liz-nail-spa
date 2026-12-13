@@ -3,11 +3,12 @@ import type { Locale } from "@/i18n/messages";
 import { NailoraSite } from "@/components/public-site/nailora/site";
 import { PublicSiteStructuredData } from "@/components/public-site/structured-data";
 import { getLizTasconFixture } from "@/lib/public-site/fixtures/liz-tascon";
+import { sitePaths } from "@/lib/public-site/routes";
 import { getSiteOrigin } from "@/lib/seo";
 
 export async function LandingPage({ locale }: { locale: Locale }) {
   setRequestLocale(locale);
-  const content = await getLizTasconFixture();
+  const content = await getLizTasconFixture(sitePaths.services[locale]);
   const origin = getSiteOrigin();
   const data = content.structuredData
     ? {

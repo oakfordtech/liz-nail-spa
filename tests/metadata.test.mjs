@@ -31,7 +31,20 @@ test("publication metadata uses an explicit origin and Spanish as the default", 
       });
       assert.equal(metadata.openGraph.url, metadata.alternates.canonical);
     }
-    assert.equal(sitemap().length, 2);
+    assert.equal(sitemap().length, 4);
+    assert.equal(
+      getSiteMetadata("es", "services").alternates.canonical,
+      "https://liz-tascon.example/servicios/",
+    );
+    assert.equal(
+      getSiteMetadata("en", "services").alternates.canonical,
+      "https://liz-tascon.example/en/services/",
+    );
+    assert.deepEqual(getSiteMetadata("es", "services").alternates.languages, {
+      es: "https://liz-tascon.example/servicios/",
+      en: "https://liz-tascon.example/en/services/",
+      "x-default": "https://liz-tascon.example/servicios/",
+    });
 
     process.env.VERCEL_ENV = "preview";
     assert.equal(getSiteMetadata("es").robots.index, false);

@@ -16,18 +16,19 @@ export function NailoraAction({
   variant = "secondary",
 }: {
   action: PublicSiteAction;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "inverse" | "secondary";
 }) {
+  const prominent = variant !== "secondary";
+  const className = `${styles[`${variant}Action`]} ${prominent ? styles.actionWithIcon : ""}`;
   return (
-    <a
-      className={`${variant === "primary" ? styles.primaryAction : styles.secondaryAction} ${styles.actionWithIcon}`}
-      href={action.href}
-    >
+    <a className={className} href={action.href} data-entrance-part="action">
       <NailoraActionLabel label={action.label} />
-      <span className={styles.actionIcon} aria-hidden="true">
-        <ArrowRight size={14} />
-        <ArrowRight size={14} />
-      </span>
+      {prominent ? (
+        <span className={styles.actionIcon} aria-hidden="true">
+          <ArrowRight size={14} />
+          <ArrowRight size={14} />
+        </span>
+      ) : null}
     </a>
   );
 }

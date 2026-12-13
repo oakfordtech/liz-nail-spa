@@ -1,8 +1,12 @@
 import "server-only";
 import { getFormatter, getTranslations } from "next-intl/server";
+import { sitePaths } from "../routes";
 import type { PublicSiteContent } from "../types";
+import { servicePrices } from "./liz-tascon-services";
 
-export async function getLizTasconFixture(): Promise<PublicSiteContent> {
+export async function getLizTasconFixture(
+  servicesHref = sitePaths.services.es,
+): Promise<PublicSiteContent> {
   const [t, format] = await Promise.all([
     getTranslations("PublicSite"),
     getFormatter(),
@@ -16,15 +20,12 @@ export async function getLizTasconFixture(): Promise<PublicSiteContent> {
   const address = t("business.address", { streetAddress, addressLocality });
   const hours = { opens: "09:30", closes: "20:30" };
   const whatsappNumber = "34672418216";
+  const whatsappHref = `https://wa.me/${whatsappNumber}`;
   const telephone = `+${whatsappNumber}`;
   const instagramHref = "https://www.instagram.com/liztascon.nailspa/";
   const mapHref = "https://maps.app.goo.gl/5A4HwLXssRYRzcdH7";
   // Manual Google profile snapshot (2026-12-11), not a live integration.
-  const googleReviews = {
-    rating: 5,
-    count: 12,
-    href: "https://share.google/3A2VN40IRvYGek5Vy",
-  };
+  const googleRating = 5;
   const images = {
     nudeWaves: {
       src: "/businesses/liz-tascon/manicura-nude-ondas-blancas.webp",
@@ -37,10 +38,6 @@ export async function getLizTasconFixture(): Promise<PublicSiteContent> {
     red: {
       src: "/businesses/liz-tascon/manicura-roja-pedreria.webp",
       alt: t("gallery.images.red"),
-    },
-    packs: {
-      src: "/businesses/liz-tascon/pack-manicura-pedicura-francesa.webp",
-      alt: t("services.categories.packs.imageAlt"),
     },
     aqua: {
       src: "/businesses/liz-tascon/manicura-aqua-remolinos.webp",
@@ -63,118 +60,15 @@ export async function getLizTasconFixture(): Promise<PublicSiteContent> {
       alt: t("gallery.images.mintPedicure"),
     },
   };
-  const categories = [
-    {
-      id: "manicure",
-      name: t("services.categories.manicure.name"),
-      description: t("services.categories.manicure.description"),
-      image: images.silverTips,
-      items: [
-        {
-          id: "traditional-manicure",
-          name: t("services.categories.manicure.traditional.name"),
-          description: t(
-            "services.categories.manicure.traditional.description",
-          ),
-          price: price(19),
-        },
-        {
-          id: "semipermanent-manicure",
-          name: t("services.categories.manicure.semipermanent.name"),
-          description: t(
-            "services.categories.manicure.semipermanent.description",
-          ),
-          price: price(26.99),
-        },
-        {
-          id: "strengthening-manicure",
-          name: t("services.categories.manicure.strengthening.name"),
-          description: t(
-            "services.categories.manicure.strengthening.description",
-          ),
-          price: price(38),
-        },
-        {
-          id: "acrylic-extensions-medium",
-          name: t("services.categories.manicure.extensions.name"),
-          description: t("services.categories.manicure.extensions.description"),
-          price: price(60),
-        },
-      ],
-    },
-    {
-      id: "pedicure",
-      name: t("services.categories.pedicure.name"),
-      description: t("services.categories.pedicure.description"),
-      image: images.frenchPedicure,
-      items: [
-        {
-          id: "express-traditional-pedicure",
-          name: t("services.categories.pedicure.expressTraditional.name"),
-          description: t(
-            "services.categories.pedicure.expressTraditional.description",
-          ),
-          price: price(16),
-        },
-        {
-          id: "traditional-pedicure",
-          name: t("services.categories.pedicure.traditional.name"),
-          description: t(
-            "services.categories.pedicure.traditional.description",
-          ),
-          price: price(25),
-        },
-        {
-          id: "express-semipermanent-pedicure",
-          name: t("services.categories.pedicure.expressSemipermanent.name"),
-          description: t(
-            "services.categories.pedicure.expressSemipermanent.description",
-          ),
-          price: price(20.99),
-        },
-        {
-          id: "semipermanent-pedicure",
-          name: t("services.categories.pedicure.semipermanent.name"),
-          description: t(
-            "services.categories.pedicure.semipermanent.description",
-          ),
-          price: price(39),
-        },
-      ],
-    },
-    {
-      id: "packs",
-      name: t("services.categories.packs.name"),
-      description: t("services.categories.packs.description"),
-      image: images.packs,
-      items: [
-        {
-          id: "full-traditional-hands-feet",
-          name: t("services.categories.packs.traditional.name"),
-          description: t("services.categories.packs.traditional.description"),
-          price: price(50),
-        },
-        {
-          id: "full-semipermanent-hands-feet",
-          name: t("services.categories.packs.semipermanent.name"),
-          description: t("services.categories.packs.semipermanent.description"),
-          price: price(65),
-        },
-        {
-          id: "new-nails-semipermanent-pedicure",
-          name: t("services.categories.packs.extensions.name"),
-          description: t("services.categories.packs.extensions.description"),
-          price: price(100),
-        },
-        {
-          id: "refill-semipermanent-pedicure",
-          name: t("services.categories.packs.refill.name"),
-          description: t("services.categories.packs.refill.description"),
-          price: price(68),
-        },
-      ],
-    },
-  ];
+  const categories = Object.entries(servicePrices).map(([category, items]) => ({
+    id: category,
+    name: t(`services.categories.${category}.name`),
+    items: Object.entries(items).map(([key, amount]) => ({
+      id: `${category}-${key}`,
+      name: t(`services.categories.${category}.items.${key}`),
+      price: amount === null ? t("services.variablePrice") : price(amount),
+    })),
+  }));
 
   return {
     structuredData: {
@@ -211,6 +105,7 @@ export async function getLizTasconFixture(): Promise<PublicSiteContent> {
       name,
       descriptor,
       telephone,
+      whatsappHref,
       logo: {
         src: "/businesses/liz-tascon/logo-combinado.svg",
         width: 418.2,
@@ -218,9 +113,11 @@ export async function getLizTasconFixture(): Promise<PublicSiteContent> {
         displayWidth: 192,
         mobileDisplayWidth: 160,
         footer: {
-          src: "/businesses/liz-tascon/logo-nombre.svg",
-          width: 343,
-          height: 87,
+          src: "/businesses/liz-tascon/logo-combinado-amplio.svg",
+          width: 486,
+          height: 94,
+          displayWidth: 160,
+          mobileDisplayWidth: 144,
         },
       },
       openingHours: t("business.openingHours", hours),
@@ -232,7 +129,7 @@ export async function getLizTasconFixture(): Promise<PublicSiteContent> {
       label: t("navigation.label"),
       action: {
         label: t("navigation.action"),
-        href: `https://wa.me/${whatsappNumber}`,
+        href: whatsappHref,
       },
       openMenu: t("navigation.openMenu"),
       closeMenu: t("navigation.closeMenu"),
@@ -247,7 +144,10 @@ export async function getLizTasconFixture(): Promise<PublicSiteContent> {
       title: t("hero.title"),
       emphasis: t("hero.emphasis"),
       description: t("hero.description"),
-      action: { label: t("hero.action"), href: "#services" },
+      action: {
+        label: t("hero.action"),
+        href: whatsappHref,
+      },
     },
     about: {
       eyebrow: t("about.eyebrow"),
@@ -256,25 +156,22 @@ export async function getLizTasconFixture(): Promise<PublicSiteContent> {
       paragraphs: [t("about.introduction")],
       highlights: [
         {
-          value: format.number(googleReviews.rating, {
+          value: addressLocality,
+          label: t("about.highlights.location"),
+          icon: "location",
+        },
+        {
+          value: `+${format.number(10)}`,
+          label: t("about.highlights.experience"),
+          icon: "experience",
+        },
+        {
+          value: format.number(googleRating, {
             minimumFractionDigits: 1,
             maximumFractionDigits: 1,
           }),
           label: t("about.highlights.rating"),
           icon: "rating",
-          href: googleReviews.href,
-        },
-        {
-          value: format.number(googleReviews.count),
-          label: t("about.highlights.reviews"),
-          icon: "reviews",
-          href: googleReviews.href,
-        },
-        {
-          value: addressLocality,
-          label: t("about.highlights.location"),
-          icon: "location",
-          href: googleReviews.href,
         },
       ],
       image: {
@@ -286,19 +183,16 @@ export async function getLizTasconFixture(): Promise<PublicSiteContent> {
     services: {
       title: t("services.title"),
       emphasis: t("services.emphasis"),
-      description: t("services.description"),
+      pageAction: { label: t("services.allServices"), href: servicesHref },
       categoryNavigationLabel: t("services.categoryNavigationLabel"),
       catalogTitle: t("services.catalogTitle"),
       catalogEmphasis: t("services.catalogEmphasis"),
       catalogDescription: t("services.catalogDescription"),
       catalogAction: {
         label: t("navigation.action"),
-        href: `https://wa.me/${whatsappNumber}`,
+        href: whatsappHref,
       },
-      categories: categories.map((category) => ({
-        ...category,
-        countLabel: t("services.count", { count: category.items.length }),
-      })),
+      categories,
     },
     gallery: {
       title: t("gallery.title"),
@@ -314,6 +208,58 @@ export async function getLizTasconFixture(): Promise<PublicSiteContent> {
         images.mintPedicure,
       ],
     },
+    testimonials: {
+      title: t("testimonials.title"),
+      emphasis: t("testimonials.emphasis"),
+      // Keep original review excerpts in Spanish in both site languages.
+      quoteLanguage: "es",
+      action: {
+        label: t("testimonials.action"),
+        href: "https://www.google.com/search?kgmid=/g/11_0bds21x&q=Liz+Tascon+Nail+Spa#lrd=0x12a4a382920cf39d:0x91965ebd35e900eb,1,,,,",
+      },
+      // Column-major order matches the reference. Images can be replaced independently.
+      items: [
+        {
+          id: "complete-manicure",
+          quote: t("testimonials.items.complete.quote"),
+          service: t("testimonials.items.complete.service"),
+          image: {
+            src: "/businesses/liz-tascon/esculpido-stiletto-blanco-burdeos-dorado.webp",
+            alt: t("testimonials.items.complete.imageAlt"),
+            objectPosition: "center 45%",
+          },
+        },
+        {
+          id: "manicure-pedicure",
+          quote: t("testimonials.items.care.quote"),
+          service: t("testimonials.items.care.service"),
+          image: {
+            src: "/businesses/liz-tascon/manicura-hombre-natural.webp",
+            alt: t("testimonials.items.care.imageAlt"),
+            objectPosition: "center",
+          },
+        },
+        {
+          id: "semipermanent",
+          quote: t("testimonials.items.semipermanent.quote"),
+          service: t("testimonials.items.semipermanent.service"),
+          image: {
+            src: "/businesses/liz-tascon/pack-manos-pies-francesa-roja.webp",
+            alt: t("testimonials.items.semipermanent.imageAlt"),
+            objectPosition: "center 65%",
+          },
+        },
+        {
+          id: "nail-care",
+          quote: t("testimonials.items.result.quote"),
+          service: t("testimonials.items.result.service"),
+          image: {
+            src: "/businesses/liz-tascon/esculpido-blanco-plata-corazones.webp",
+            alt: t("testimonials.items.result.imageAlt"),
+          },
+        },
+      ],
+    },
     closing: {
       title: t("closing.title"),
       emphasis: t("closing.emphasis"),
@@ -324,7 +270,7 @@ export async function getLizTasconFixture(): Promise<PublicSiteContent> {
       },
       action: {
         label: t("closing.action"),
-        href: `https://wa.me/${whatsappNumber}`,
+        href: whatsappHref,
       },
     },
     footer: {
@@ -337,7 +283,7 @@ export async function getLizTasconFixture(): Promise<PublicSiteContent> {
       socialLinks: [
         {
           label: t("footer.social.whatsapp"),
-          href: `https://wa.me/${whatsappNumber}`,
+          href: whatsappHref,
         },
         {
           label: t("footer.social.instagram"),

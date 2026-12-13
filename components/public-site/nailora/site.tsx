@@ -9,11 +9,12 @@ import {
 import { NailoraMotion } from "./motion";
 import { NailoraHeader } from "./header";
 import { NailoraFooter } from "./footer";
-import { NailoraCallButton } from "./call-button";
+import { NailoraWhatsAppButton } from "./whatsapp-button";
 import { NailoraAbout } from "./sections/about";
 import { NailoraClosing } from "./sections/closing";
 import { NailoraGallery } from "./sections/gallery";
 import { NailoraHero } from "./sections/hero";
+import { NailoraTestimonials } from "./sections/testimonials";
 import {
   NailoraServiceCategories,
   NailoraServiceCatalog,
@@ -38,17 +39,30 @@ const bodyFont = Plus_Jakarta_Sans({
 export function NailoraSite({
   content,
   palette = resolveNailoraBranding(content.branding).palette,
+  page = "home",
+  homeHref = "/",
 }: {
   content: PublicSiteContent;
   palette?: NailoraPalette;
+  page?: "home" | "services";
+  homeHref?: string;
 }) {
   const t = useTranslations("PublicSitePlatform");
   const navigation = {
     ...content.navigation,
-    items: content.navigation.items.filter(
-      (item) =>
-        item.href !== "#services" || content.services.categories.length > 0,
-    ),
+    homeHref: page === "services" ? `${homeHref}#home` : "#home",
+    items: content.navigation.items
+      .filter(
+        (item) =>
+          item.href !== "#services" || content.services.categories.length > 0,
+      )
+      .map((item) => {
+        if (page !== "services" || !item.href.startsWith("#")) return item;
+        if (item.href === "#services")
+          return { ...item, href: "#catalog-title" };
+        if (item.href === "#visit") return item;
+        return { ...item, href: `${homeHref}${item.href}` };
+      }),
   };
   const style = Object.fromEntries(
     Object.entries(palette).map(([role, color]) => [
@@ -71,25 +85,51 @@ export function NailoraSite({
       </a>
       <NailoraHeader business={content.business} navigation={navigation} />
       <main id="main-content" tabIndex={-1} className={styles.main}>
-        <NailoraHero hero={content.hero}>
-          <NailoraGallery gallery={content.gallery} />
-        </NailoraHero>
-        <NailoraAbout about={content.about} />
-        <NailoraServiceCategories services={content.services} />
-        <NailoraServiceCatalog services={content.services} />
+        {page === "services" ? (
+          <div className={styles.servicesPage}>
+            <div className={styles.container}>
+              <a className={styles.backLink} href={`${homeHref}#services`}>
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 18 18"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M15.5 9h-13M7 4.5 2.5 9 7 13.5" />
+                </svg>
+                {t("backToHome")}
+              </a>
+            </div>
+            <NailoraServiceCatalog services={content.services} />
+          </div>
+        ) : (
+          <>
+            <NailoraHero hero={content.hero}>
+              <NailoraGallery gallery={content.gallery} />
+            </NailoraHero>
+            <NailoraAbout about={content.about} />
+            <NailoraServiceCategories services={content.services} />
+            <NailoraTestimonials testimonials={content.testimonials} />
+          </>
+        )}
         <NailoraClosing closing={content.closing} />
       </main>
+      {content.business.whatsappHref ? (
+        <NailoraWhatsAppButton
+          href={content.business.whatsappHref}
+          label={t("whatsappBusiness", { name: content.business.name })}
+        />
+      ) : null}
       <NailoraFooter
         business={content.business}
         navigation={navigation}
         footer={content.footer}
       />
-      {content.business.telephone ? (
-        <NailoraCallButton
-          telephone={content.business.telephone}
-          label={t("callBusiness", { name: content.business.name })}
-        />
-      ) : null}
     </NailoraMotion>
   );
 }

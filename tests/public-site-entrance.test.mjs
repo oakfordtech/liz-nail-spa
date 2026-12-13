@@ -115,6 +115,7 @@ test("entrance updates its 15% viewport inset on resize and reveals only once", 
 for (const trigger of ["restored-scroll", "focus", "reduced-motion"]) {
   test(`entrance exposes content immediately for ${trigger}`, () => {
     const env = environment({ top: trigger === "restored-scroll" ? -30 : 900 });
+    env.element.dataset.entrance = "section";
     try {
       const cleanup = observeNailoraEntrance(env.element);
       if (trigger === "focus") env.emit("element", "focusin");
@@ -125,7 +126,7 @@ for (const trigger of ["restored-scroll", "focus", "reduced-motion"]) {
       assert.equal(env.element.dataset.entered, "true");
       assert.equal(env.element.dataset.entryImmediate, "true");
       cleanup();
-      assert.deepEqual(env.element.dataset, {});
+      assert.deepEqual(env.element.dataset, { entrance: "section" });
     } finally {
       env.restore();
     }
@@ -135,8 +136,9 @@ for (const trigger of ["restored-scroll", "focus", "reduced-motion"]) {
 test("entrance thresholds adapt to mobile content and desktop before entry", () => {
   for (const [profile, width, inset] of [
     ["hero", 390, 0],
-    ["category", 390, 50],
-    ["category", 1024, 150],
+    ["section", 390, 40],
+    ["section", 768, 80],
+    ["section", 1440, 80],
     ["heading", 390, 80],
     ["block", 767, 80],
     ["block", 768, 150],
@@ -150,7 +152,7 @@ test("entrance thresholds adapt to mobile content and desktop before entry", () 
         env.observers[0].options.rootMargin,
         `0px 0px -${inset}px 0px`,
       );
-      if (profile === "category" && width === 390) {
+      if (profile === "heading" && width === 390) {
         env.window.innerWidth = 1024;
         env.emit("window", "resize");
         assert.equal(env.observers[1].options.rootMargin, "0px 0px -150px 0px");

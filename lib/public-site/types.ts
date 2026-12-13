@@ -17,6 +17,7 @@ export type PublicSiteContent = {
     descriptor: string;
     logo?: PublicSiteLogo & { footer?: PublicSiteLogo };
     telephone?: string;
+    whatsappHref?: string;
     openingHours?: string;
     location?: string;
     address?: string;
@@ -24,6 +25,7 @@ export type PublicSiteContent = {
   };
   navigation: {
     label: string;
+    homeHref?: string;
     action: PublicSiteAction;
     openMenu: string;
     closeMenu: string;
@@ -43,15 +45,14 @@ export type PublicSiteContent = {
     highlights: readonly {
       value: string;
       label: string;
-      icon: "rating" | "reviews" | "location";
-      href: string;
+      icon: "rating" | "reviews" | "location" | "experience";
     }[];
     image: { src: string; alt: string; objectPosition?: string };
   };
   services: {
     title: string;
     emphasis: string;
-    description: string;
+    pageAction: PublicSiteAction;
     categoryNavigationLabel: string;
     catalogTitle: string;
     catalogEmphasis: string;
@@ -60,14 +61,9 @@ export type PublicSiteContent = {
     categories: readonly {
       id: string;
       name: string;
-      countLabel: string;
-      description?: string;
-      image?: { src: string; alt: string };
       items: readonly {
         id: string;
         name: string;
-        description?: string;
-        image?: { src: string; alt: string };
         price?: string;
       }[];
     }[];
@@ -76,6 +72,18 @@ export type PublicSiteContent = {
     title: string;
     emphasis: string;
     images: readonly { src: string; alt: string }[];
+  };
+  testimonials?: {
+    title: string;
+    emphasis: string;
+    quoteLanguage: string;
+    action: PublicSiteAction;
+    items: readonly {
+      id: string;
+      quote: string;
+      service: string;
+      image?: { src: string; alt: string; objectPosition?: string };
+    }[];
   };
   closing: {
     title: string;

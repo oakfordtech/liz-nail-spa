@@ -2,6 +2,10 @@
   "PublicSitePlatform": {
     "attribution": "Hecho por Oakford Tech",
     "skipLink": "Ir al contenido",
-    "callBusiness": "Llamar a {name}"
+    "backToHome": "Volver",
+    "serviceCount": "{count, plural, one {# servicio} other {# servicios}}",
+    "viewAll": "Ver todos",
+    "whatsappBusiness": "Escribir a {name} por WhatsApp",
+    "viewAllReviews": "Ver todas las opiniones en Google"
   }
 }

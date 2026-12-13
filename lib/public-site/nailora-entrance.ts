@@ -27,11 +27,13 @@ export function observeNailoraEntrance(element: HTMLElement): () => void {
     const inset =
       element.dataset.entrance === "hero"
         ? 0
-        : window.innerWidth <= 767
-          ? element.dataset.entrance === "category"
-            ? 0.05
+        : element.dataset.entrance === "section"
+          ? window.innerWidth <= 767
+            ? 0.04
             : 0.08
-          : 0.15;
+          : window.innerWidth <= 767
+            ? 0.08
+            : 0.15;
     observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) reveal();

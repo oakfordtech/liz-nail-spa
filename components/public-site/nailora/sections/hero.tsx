@@ -16,12 +16,13 @@ export function NailoraHero({
     >
       <div className={styles.heroContent}>
         <h1 data-entrance-part="title" id="site-title" className={styles.title}>
-          {hero.title}
-          <em>{hero.emphasis}</em>
+          {hero.title} <em>{hero.emphasis}</em>
         </h1>
         <div className={styles.heroIntroduction}>
           <p data-entrance-part="description">{hero.description}</p>
-          <NailoraAction action={hero.action} variant="primary" />
+          <div className={styles.heroActions}>
+            <NailoraAction action={hero.action} variant="primary" />
+          </div>
         </div>
       </div>
       {children}

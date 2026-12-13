@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import type { PublicSiteContent } from "@/lib/public-site/types";
 import styles from "./site.module.css";
 
@@ -12,7 +13,17 @@ export function NailoraFooterDetails({
       {business.address ? (
         <div className={styles.footerDetail}>
           <h2>{footer.addressLabel}</h2>
-          <address>{business.address}</address>
+          <address>
+            <a
+              className={styles.footerAddressLink}
+              href={footer.action.href}
+              aria-label={`${footer.action.label}: ${business.address}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {business.address} <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          </address>
         </div>
       ) : null}
       {business.openingHours ? (

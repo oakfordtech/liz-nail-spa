@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { messages, type Locale } from "@/i18n/messages";
+import { sitePaths } from "./public-site/routes";
 
 export function getSiteOrigin(): string | undefined {
   const value = process.env.SITE_URL?.trim();
@@ -24,10 +25,20 @@ export function isIndexable(): boolean {
   return Boolean(getSiteOrigin()) && process.env.VERCEL_ENV !== "preview";
 }
 
-export function getSiteMetadata(locale: Locale): Metadata {
-  const { metadata, business, about } = messages[locale].PublicSite;
+export function getSiteMetadata(
+  locale: Locale,
+  page: keyof typeof sitePaths = "home",
+): Metadata {
+  const {
+    metadata: homeMetadata,
+    business,
+    about,
+    services,
+  } = messages[locale].PublicSite;
+  const metadata = page === "services" ? services.metadata : homeMetadata;
+  const paths = sitePaths[page];
   const origin = getSiteOrigin();
-  const url = origin ? `${origin}${locale === "es" ? "/" : "/en/"}` : undefined;
+  const url = origin ? `${origin}${paths[locale]}` : undefined;
   const images = origin
     ? [
         {
@@ -45,9 +56,9 @@ export function getSiteMetadata(locale: Locale): Metadata {
       ? {
           canonical: url,
           languages: {
-            es: `${origin}/`,
-            en: `${origin}/en/`,
-            "x-default": `${origin}/`,
+            es: `${origin}${paths.es}`,
+            en: `${origin}${paths.en}`,
+            "x-default": `${origin}${paths.es}`,
           },
         }
       : undefined,
@@ -68,7 +79,19 @@ export function getSiteMetadata(locale: Locale): Metadata {
       images,
     },
     icons: {
-      icon: { url: "/favicon.png", type: "image/png", sizes: "192x192" },
+      icon: [
+        { url: "/favicon.png", type: "image/png", sizes: "192x192" },
+        {
+          url: "/templates/nailora/decorations/liz-tascon-favicon.svg",
+          type: "image/svg+xml",
+          sizes: "any",
+        },
+      ],
+      apple: {
+        url: "/apple-touch-icon.png",
+        type: "image/png",
+        sizes: "180x180",
+      },
     },
     verification: {
       google: "UoPRv-n3IXXgEKyygRCg3IlZsSjAypZORXg17JZk07I",
