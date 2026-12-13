@@ -23,6 +23,7 @@ export async function getLizTasconFixture(
   const whatsappHref = `https://wa.me/${whatsappNumber}`;
   const telephone = `+${whatsappNumber}`;
   const instagramHref = "https://www.instagram.com/liztascon.nailspa/";
+  const tiktokHref = "https://www.tiktok.com/@liztascon.nailspa";
   const mapHref = "https://maps.app.goo.gl/5A4HwLXssRYRzcdH7";
   // Manual Google profile snapshot (2026-12-11), not a live integration.
   const googleRating = 5;
@@ -98,7 +99,7 @@ export async function getLizTasconFixture(
         },
       ],
       telephone,
-      sameAs: [instagramHref],
+      sameAs: [instagramHref, tiktokHref],
       hasMap: mapHref,
     },
     business: {
@@ -288,6 +289,10 @@ export async function getLizTasconFixture(
         {
           label: t("footer.social.instagram"),
           href: instagramHref,
+        },
+        {
+          label: t("footer.social.tiktok"),
+          href: tiktokHref,
         },
       ],
       copyright: t("footer.copyright", { year: new Date().getFullYear() }),
