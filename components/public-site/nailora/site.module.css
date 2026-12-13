@@ -1665,19 +1665,16 @@ a.infoLocation:is(:hover, :focus-visible) > span,
 /* Responsive layouts */
 
 @media (max-width: 1119px) {
-  .whatsappButtonContainer {
-    /* Stop above the footer without adding height to the page. */
-    position: sticky;
-    z-index: 9;
-    right: auto;
-    display: flex;
-    width: fit-content;
-    margin-block: calc(-1 * var(--whatsapp-size) - 16px) 16px;
-    margin-inline: auto calc(40px + env(safe-area-inset-right, 0px));
-  }
-
   .footerShell {
     padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .whatsappButtonContainer + .footerShell .footerBottom {
+    /* Keep the credit clear of the floating button as the outer gutter grows. */
+    padding-inline-end: max(
+      24px,
+      84px - max(0px, 50vw - 480px) + env(safe-area-inset-right, 0px)
+    );
   }
 
   .site {
@@ -1762,7 +1759,7 @@ a.infoLocation:is(:hover, :focus-visible) > span,
 
 @media (max-width: 767px) {
   .whatsappButtonContainer {
-    margin-inline-end: calc(20px + env(safe-area-inset-right, 0px));
+    right: calc(20px + env(safe-area-inset-right, 0px));
     bottom: calc(20px + env(safe-area-inset-bottom, 0px));
   }
 
@@ -2106,6 +2103,10 @@ a.infoLocation:is(:hover, :focus-visible) > span,
 
   .footerShell {
     padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .whatsappButtonContainer + .footerShell .footerBottom {
+    padding-inline-end: calc(68px + env(safe-area-inset-right, 0px));
   }
 }
 
