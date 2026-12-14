@@ -4,9 +4,12 @@ import { test } from "node:test";
 import { servicePrices } from "../../lib/public-site/fixtures/liz-tascon-services.ts";
 
 const root = new URL("../../", import.meta.url);
-const origin = process.env.SITE_URL
-  ? new URL(process.env.SITE_URL).origin
-  : undefined;
+const configuredOrigin = process.env.SITE_URL?.trim();
+const origin = configuredOrigin
+  ? new URL(configuredOrigin).origin
+  : process.env.VERCEL_ENV === "production"
+    ? "https://liztascon.vinna.studio"
+    : undefined;
 const indexable = Boolean(origin) && process.env.VERCEL_ENV !== "preview";
 const text = (html) =>
   html
@@ -144,6 +147,7 @@ test("the sitemap and crawler policy match the configured publication mode", () 
   const sitemap = readFileSync(new URL("out/sitemap.xml", root), "utf8");
   const robots = readFileSync(new URL("out/robots.txt", root), "utf8");
   if (indexable) {
+    assert.equal([...sitemap.matchAll(/<loc>/g)].length, 4);
     assert.ok(sitemap.includes(`<loc>${origin}/</loc>`));
     assert.ok(sitemap.includes(`<loc>${origin}/en/</loc>`));
     assert.ok(sitemap.includes(`<loc>${origin}/servicios/</loc>`));

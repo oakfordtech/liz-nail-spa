@@ -33,20 +33,28 @@ Vinna's port 3000 available. The user starts and manages servers.
    install and build commands; Node.js is `26.x`. Leave the Output Directory
    override disabled: Vercel's Next.js integration detects the static export
    automatically. The local export is still generated in `out/`.
-2. For Production only, set `SITE_URL` to the final HTTPS origin, without a path.
-   This is public configuration, not a credential. No Vinna environment variables
-   or Vercel integration tokens are needed by the site.
+2. Assign `liztascon.vinna.studio` to Production. Builds with
+   `VERCEL_ENV=production` default to `https://liztascon.vinna.studio`.
+   An explicit `SITE_URL` takes precedence. Remove any old origin or update it
+   to the current HTTPS origin without a path. If Vercel system variables are
+   disabled, set `SITE_URL` for Production explicitly.
 3. Build a preview and review both languages, mobile/desktop layouts, the menu,
    carousel, focus, images, map and contact links before publishing.
-4. Use the project's stable production `vercel.app` URL, or an approved custom
-   domain if available. Verify canonical/hreflang tags, `robots.txt`, `sitemap.xml`,
-   structured data and social sharing on that URL.
+4. After a fresh production build, check that `/robots.txt` links to
+   `https://liztascon.vinna.studio/sitemap.xml` and that the sitemap lists the
+   four public pages. Verify canonical and language links, structured data and
+   social sharing. Redirect the old production hostname to the new domain,
+   preserving paths. Submit the sitemap in the verified Search Console property.
 
-Without `SITE_URL`, the pages render normally with `noindex` and omit canonical,
-hreflang and absolute sharing URLs. Vercel Preview builds remain `noindex` even
-if the origin is configured. A Production build with `SITE_URL` enables indexing
-and creates the domain-specific SEO fields and sitemap. Rebuild after changing
-the domain or content. Canonical URLs are configured, not inferred from a request.
+Local builds without `SITE_URL` and all Vercel Preview builds use `noindex`
+and an empty sitemap. To check the production export locally with the default
+domain, run both commands with the same environment. Rebuild after changing
+the domain or content.
+
+```sh
+VERCEL_ENV=production corepack pnpm build
+VERCEL_ENV=production corepack pnpm test:export
+```
 
 ## Migration boundary
 

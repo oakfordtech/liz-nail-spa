@@ -4,8 +4,9 @@ import "./helpers/public-site-render.mjs";
 
 const { getSiteMetadata, getSiteOrigin } = await import("../lib/seo.ts");
 const { default: sitemap } = await import("../app/sitemap.ts");
+const { default: robots } = await import("../app/robots.ts");
 
-test("publication metadata uses an explicit origin and Spanish as the default", () => {
+test("publication metadata uses the production origin and defaults to Spanish", () => {
   const previousOrigin = process.env.SITE_URL;
   const previousEnvironment = process.env.VERCEL_ENV;
   try {
@@ -15,6 +16,30 @@ test("publication metadata uses an explicit origin and Spanish as the default", 
     assert.equal(getSiteMetadata("es").robots.index, false);
     assert.equal(getSiteMetadata("es").alternates, undefined);
     assert.deepEqual(sitemap(), []);
+    assert.equal(robots().sitemap, undefined);
+
+    process.env.VERCEL_ENV = "production";
+    const origin = "https://liztascon.vinna.studio";
+    assert.equal(getSiteOrigin(), origin);
+    assert.equal(robots().sitemap, `${origin}/sitemap.xml`);
+    const entries = sitemap();
+    assert.equal(entries.length, 4);
+    for (const [locale, page, path] of [
+      ["es", "home", "/"],
+      ["en", "home", "/en/"],
+      ["es", "services", "/servicios/"],
+      ["en", "services", "/en/services/"],
+    ]) {
+      const metadata = getSiteMetadata(locale, page);
+      const entry = entries.find(({ url }) => url === origin + path);
+      assert.ok(entry, path);
+      assert.equal(metadata.robots.index, true);
+      assert.equal(metadata.alternates.canonical, entry.url);
+      assert.deepEqual(
+        entry.alternates.languages,
+        metadata.alternates.languages,
+      );
+    }
 
     process.env.SITE_URL = "https://liz-tascon.example/";
     for (const locale of ["es", "en"]) {
@@ -48,6 +73,10 @@ test("publication metadata uses an explicit origin and Spanish as the default", 
 
     process.env.VERCEL_ENV = "preview";
     assert.equal(getSiteMetadata("es").robots.index, false);
+    assert.deepEqual(sitemap(), []);
+    assert.equal(robots().sitemap, undefined);
+    delete process.env.SITE_URL;
+    assert.equal(getSiteOrigin(), undefined);
     assert.deepEqual(sitemap(), []);
 
     for (const invalid of [

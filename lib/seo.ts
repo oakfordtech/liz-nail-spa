@@ -2,9 +2,15 @@ import type { Metadata } from "next";
 import { messages, type Locale } from "@/i18n/messages";
 import { sitePaths } from "./public-site/routes";
 
+const productionOrigin = "https://liztascon.vinna.studio";
+
 export function getSiteOrigin(): string | undefined {
   const value = process.env.SITE_URL?.trim();
-  if (!value) return undefined;
+  if (!value) {
+    return process.env.VERCEL_ENV === "production"
+      ? productionOrigin
+      : undefined;
+  }
   const url = new URL(value);
   if (
     url.protocol !== "https:" ||
@@ -23,6 +29,14 @@ export function getSiteOrigin(): string | undefined {
 
 export function isIndexable(): boolean {
   return Boolean(getSiteOrigin()) && process.env.VERCEL_ENV !== "preview";
+}
+
+export function getLanguageUrls(origin: string, paths: Record<Locale, string>) {
+  return {
+    es: origin + paths.es,
+    en: origin + paths.en,
+    "x-default": origin + paths.es,
+  };
 }
 
 export function getSiteMetadata(
@@ -55,11 +69,7 @@ export function getSiteMetadata(
     alternates: origin
       ? {
           canonical: url,
-          languages: {
-            es: `${origin}${paths.es}`,
-            en: `${origin}${paths.en}`,
-            "x-default": `${origin}${paths.es}`,
-          },
+          languages: getLanguageUrls(origin, paths),
         }
       : undefined,
     openGraph: {
