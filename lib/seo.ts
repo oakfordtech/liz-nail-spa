@@ -104,7 +104,10 @@ export function getSiteMetadata(
       },
     },
     verification: {
-      google: "UoPRv-n3IXXgEKyygRCg3IlZsSjAypZORXg17JZk07I",
+      google: [
+        "UoPRv-n3IXXgEKyygRCg3IlZsSjAypZORXg17JZk07I",
+        "WG_UmWAuAfBjBDn676lkPXPilLNG6gAtIyvZVy2dSYI",
+      ],
     },
     robots: { index: isIndexable(), follow: true },
   };
