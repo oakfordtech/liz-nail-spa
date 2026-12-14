@@ -212,7 +212,7 @@ export async function getLizTasconFixture(
     testimonials: {
       title: t("testimonials.title"),
       emphasis: t("testimonials.emphasis"),
-      // Keep original review excerpts in Spanish in both site languages.
+      // Keep the adapted reviews in Spanish in both site languages.
       quoteLanguage: "es",
       action: {
         label: t("testimonials.action"),

@@ -171,22 +171,22 @@
       "action": "View all",
       "items": {
         "complete": {
-          "quote": "Liz me ha dejado las uñas perfectas! Es muy cuidadosa y precisa!",
+          "quote": "Por fin he encontrado un lugar donde me dejan las uñas exactamente como me gustan. Sin duda, me quedo con este sitio.",
           "service": "Nail extensions & sculpting",
           "imageAlt": "Long stiletto nails with white, burgundy and gold details"
         },
         "care": {
-          "quote": "El mejor sitio para consentirte y cuidar la estética de una manicura y pedicura.",
+          "quote": "Para mí, el mejor sitio para hacerse la manicura y la pedicura.",
           "service": "Men’s services",
           "imageAlt": "Men’s manicure on short nails with a glossy natural finish"
         },
         "semipermanent": {
-          "quote": "Me hice la manicura y la pedicura con esmaltado semipermanente. ¡Estoy muy feliz!",
+          "quote": "Trabaja con mucha delicadeza y cuida cada detalle. Un lugar para repetir y recomendar.",
           "service": "Packages",
           "imageAlt": "Matching nude manicure and pedicure with red tips"
         },
         "result": {
-          "quote": "Se nota el cuidado y la dedicación que ponen en su trabajo. Sin duda, me quedo con este sitio.",
+          "quote": "Me he hecho la manicura completa y estoy muy contenta con el resultado. Liz me ha dejado las uñas perfectas.",
           "service": "Manicures",
           "imageAlt": "Square white nails with silver glitter and heart details"
         }

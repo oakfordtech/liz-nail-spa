@@ -19,7 +19,7 @@ const region = (html) =>
   );
 
 for (const locale of ["es", "en"]) {
-  test(`${locale}: service testimonials keep literal excerpts, service captions and an independent Google destination`, () =>
+  test(`${locale}: reviews keep Spanish text, localized service captions and the Google link`, () =>
     withPublicSiteLocale(locale, async () => {
       const content = await getLizTasconFixture();
       const html = renderPublicSite(createElement(NailoraSite, { content }));
@@ -28,12 +28,14 @@ for (const locale of ["es", "en"]) {
         html.indexOf('id="services-title"') <
           html.indexOf('id="testimonials-title"'),
       );
-      assert.equal([...section.matchAll(/<blockquote\b/g)].length, 4);
+      assert.doesNotMatch(section, /<blockquote\b/);
       assert.equal([...section.matchAll(/<figcaption\b/g)].length, 4);
       assert.equal([...section.matchAll(/<img\b/g)].length, 4);
       assert.equal([...section.matchAll(/<a\b/g)].length, 1);
       for (const item of content.testimonials.items) {
-        assert.ok(section.includes(item.quote));
+        assert.ok(
+          section.includes(`<p lang="es">${renderPublicSite(item.quote)}</p>`),
+        );
         assert.ok(section.includes(renderPublicSite(item.service)));
         assert.ok(section.includes(`src="${item.image.src}"`));
       }
@@ -101,7 +103,7 @@ for (const locale of ["es", "en"]) {
             },
           }),
         );
-        assert.equal([...html.matchAll(/<blockquote\b/g)].length, count);
+        assert.equal([...html.matchAll(/<p lang="es">/g)].length, count);
         assert.equal([...html.matchAll(/<img\b/g)].length, 1);
         assert.ok(html.includes('href="https://example.com/reviews"'));
         assert.ok(html.includes("Different title"));

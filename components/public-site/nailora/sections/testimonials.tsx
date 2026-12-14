@@ -51,12 +51,7 @@ export function NailoraTestimonials({
                     className={styles.testimonialQuoteIcon}
                     aria-hidden="true"
                   />
-                  <blockquote
-                    cite={testimonials.action.href}
-                    lang={testimonials.quoteLanguage}
-                  >
-                    <p>{item.quote}</p>
-                  </blockquote>
+                  <p lang={testimonials.quoteLanguage}>{item.quote}</p>
                   <figcaption>{item.service}</figcaption>
                 </figure>
                 {item.image ? (
