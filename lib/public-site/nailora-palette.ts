@@ -6,18 +6,21 @@ import {
 } from "./colors.ts";
 
 const base = {
-  background: "#FBF1EB",
-  text: "#240115",
-  primary: "#8C2155",
-  primaryHover: "#72073B",
-  support: "#F2E0DF",
-  supportHover: "#EAD2D5",
+  background: "#FAF9F6",
+  text: "#59534C",
+  primary: "#7B5C30",
+  primaryHover: "#654A25",
+  support: "#F4EEE3",
+  supportHover: "#E8E1D5",
+  // Provisional screen approximation of the client's champagne gold finish.
+  ornament: "#C3AB82",
 } as const;
 
 export const DEFAULT_NAILORA_PALETTE = Object.freeze({
   background: base.background,
   text: base.text,
   accent: base.primary,
+  ornament: base.ornament,
   muted: base.primaryHover,
   support: base.support,
   "support-hover": base.supportHover,
@@ -133,6 +136,7 @@ export function resolveNailoraBranding(
       background,
       text,
       accent,
+      ornament: accent,
       muted: text,
       support,
       "support-hover": supportHover,
