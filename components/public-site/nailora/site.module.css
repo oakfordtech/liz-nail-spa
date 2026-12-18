@@ -622,6 +622,10 @@
   scroll-snap-align: start;
 }
 
+.galleryTrack[data-loop="true"] .gallerySlide:last-child {
+  margin-inline-end: var(--gallery-gap);
+}
+
 .galleryImage {
   position: relative;
   overflow: hidden;

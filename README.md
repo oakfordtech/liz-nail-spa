@@ -95,3 +95,10 @@ data. Verify that the WhatsApp link opens the salon's chat on a device with What
 
 Service descriptions remain neutral until Liz confirms what express/full options
 include. This extraction does not add booking or change those business facts.
+
+## Deferred legal review
+
+The user deferred the privacy, cookie and legal-notice work. Read
+[the legal readiness review](docs/legal-readiness.md) when resuming: it records
+the findings, official sources, missing operator information and remaining
+hosting/browser checks. No legal pages or consent controls have been published.

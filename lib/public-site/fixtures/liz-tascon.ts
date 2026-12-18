@@ -27,38 +27,47 @@ export async function getLizTasconFixture(
   const mapHref = "https://maps.app.goo.gl/5A4HwLXssRYRzcdH7";
   // Manual Google profile snapshot (2026-12-11), not a live integration.
   const googleRating = 5;
+  // Keep the nail work in focus as carousel frames change aspect ratio.
   const images = {
     nudeWaves: {
       src: "/businesses/liz-tascon/manicura-nude-ondas-blancas.webp",
       alt: t("gallery.images.nudeWaves"),
+      objectPosition: "55% 55%",
     },
     nudeBurgundy: {
       src: "/businesses/liz-tascon/manicura-nude-burdeos.webp",
       alt: t("gallery.images.nudeBurgundy"),
+      objectPosition: "50% 55%",
     },
     red: {
       src: "/businesses/liz-tascon/manicura-roja-pedreria.webp",
       alt: t("gallery.images.red"),
+      objectPosition: "55% 50%",
     },
     aqua: {
       src: "/businesses/liz-tascon/manicura-aqua-remolinos.webp",
       alt: t("gallery.images.aqua"),
+      objectPosition: "45% 55%",
     },
     starfish: {
       src: "/businesses/liz-tascon/manicura-estrella-mar.webp",
       alt: t("gallery.images.starfish"),
+      objectPosition: "60% 55%",
     },
     silverTips: {
       src: "/businesses/liz-tascon/manicura-nude-puntas-plateadas.webp",
       alt: t("gallery.images.silverTips"),
+      objectPosition: "65% 50%",
     },
     frenchPedicure: {
       src: "/businesses/liz-tascon/pedicura-francesa.webp",
       alt: t("gallery.images.frenchPedicure"),
+      objectPosition: "60% 65%",
     },
     mintPedicure: {
       src: "/businesses/liz-tascon/pedicura-verde-menta.webp",
       alt: t("gallery.images.mintPedicure"),
+      objectPosition: "50% 50%",
     },
   };
   const categories = Object.entries(servicePrices).map(([category, items]) => ({
@@ -154,7 +163,7 @@ export async function getLizTasconFixture(
       eyebrow: t("about.eyebrow"),
       title: t("about.title"),
       emphasis: t("about.emphasis"),
-      paragraphs: [t("about.introduction")],
+      paragraphs: t("about.introduction").split("\n"),
       highlights: [
         {
           value: addressLocality,

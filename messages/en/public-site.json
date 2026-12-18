@@ -1,8 +1,8 @@
 {
   "PublicSite": {
     "metadata": {
-      "title": "Manicures and pedicures in Barcelona · Liz Tascón Nail Spa",
-      "description": "Manicures, pedicures and nail art in Barcelona’s Sagrada Família neighbourhood. Explore prices and book an appointment at Liz Tascón Nail Spa."
+      "title": "Manicures and pedicures in Barçelona · Liz Tascón Nail Spa",
+      "description": "Manicures, pedicures and nail art in Barçelona’s Sagrada Família neighbourhood. Explore prices and book an appointment at Liz Tascón Nail Spa."
     },
     "business": {
       "name": "Liz Tascón",
@@ -10,7 +10,7 @@
       "openingHours": "Mon–Sun · {opens}–{closes}",
       "location": "Castillejos 251–253",
       "streetAddress": "Carrer dels Castillejos 251-253, Local 2",
-      "addressLocality": "Barcelona",
+      "addressLocality": "Barçelona",
       "address": "{streetAddress}, {addressLocality}"
     },
     "navigation": {
@@ -26,14 +26,14 @@
     "hero": {
       "title": "Manicures and pedicures,",
       "emphasis": "a little time for yourself.",
-      "description": "Classic polish, gel polish and nail art in Barcelona’s Sagrada Família neighbourhood.",
+      "description": "Classic polish, gel polish and nail art in Barçelona’s Sagrada Família neighbourhood.",
       "action": "Book an appointment"
     },
     "about": {
       "eyebrow": "The salon",
       "title": "Your nail salon",
       "emphasis": "in Sagrada Família.",
-      "introduction": "At Liz Tascón Nail Spa, we listen to what you want and take care of every detail, from the shape of your nails to the colour of your polish. You’ll find us on Carrer dels Castillejos in Barcelona.",
+      "introduction": "At Liz Tascón Nail Spa, we listen to what you want and take care of every detail, from the shape of your nails to the colour of your polish. You’ll find us on Carrer dels Castillejos in Barçelona.",
       "image": {
         "alt": "Glass-fronted Liz Tascón Nail Spa with an illuminated sign and manicure tables inside"
       },
@@ -127,8 +127,8 @@
       "allServices": "View full menu",
       "variablePrice": "Ask us",
       "metadata": {
-        "title": "Manicure and pedicure prices in Barcelona · Liz Tascón Nail Spa",
-        "description": "Check prices for manicures, pedicures, gel polish and sculpted nails at Liz Tascón Nail Spa in Barcelona. Book an appointment via WhatsApp."
+        "title": "Manicure and pedicure prices in Barçelona · Liz Tascón Nail Spa",
+        "description": "Check prices for manicures, pedicures, gel polish and sculpted nails at Liz Tascón Nail Spa in Barçelona. Book an appointment via WhatsApp."
       }
     },
     "gallery": {

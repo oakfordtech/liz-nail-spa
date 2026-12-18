@@ -1,8 +1,8 @@
 {
   "PublicSite": {
     "metadata": {
-      "title": "Manicura y pedicura en Barcelona · Liz Tascón Nail Spa",
-      "description": "Manicura, pedicura y diseño de uñas en el barrio de la Sagrada Família, Barcelona. Consulta los precios de Liz Tascón Nail Spa y agenda tu cita."
+      "title": "Manicura y pedicura en Barçelona · Liz Tascón Nail Spa",
+      "description": "Manicura, pedicura y diseño de uñas en el barrio de la Sagrada Família, Barçelona. Consulta los precios de Liz Tascón Nail Spa y reserva tu cita."
     },
     "business": {
       "name": "Liz Tascón",
@@ -10,7 +10,7 @@
       "openingHours": "Lun–dom · {opens}–{closes}",
       "location": "Castillejos 251–253",
       "streetAddress": "Carrer dels Castillejos 251-253, Local 2",
-      "addressLocality": "Barcelona",
+      "addressLocality": "Barçelona",
       "address": "{streetAddress}, {addressLocality}"
     },
     "navigation": {
@@ -21,19 +21,19 @@
       "about": "El salón",
       "services": "Servicios",
       "visit": "Visítanos",
-      "action": "Agenda tu cita"
+      "action": "Reserva tu cita"
     },
     "hero": {
       "title": "Manicura y pedicura,",
       "emphasis": "un momento para ti.",
-      "description": "Esmaltado tradicional, semipermanente y diseños de uñas en el barrio de la Sagrada Família, Barcelona.",
-      "action": "Agenda tu cita"
+      "description": "Esmaltado, esculpido y diseños a tu medida en la Sagrada Família, Barçelona.",
+      "action": "Reserva tu cita"
     },
     "about": {
       "eyebrow": "El salón",
       "title": "Tu salón de uñas",
-      "emphasis": "en Sagrada Família.",
-      "introduction": "En Liz Tascón Nail Spa te escuchamos y cuidamos cada detalle, desde la forma de tus uñas hasta el color del esmalte. Te esperamos en Carrer dels Castillejos, Barcelona.",
+      "emphasis": "en la Sagrada Família.",
+      "introduction": "Te escuchamos y cuidamos cada detalle: forma, largo y color.\nTe esperamos en Carrer dels Castillejos, Barçelona.",
       "image": {
         "alt": "Fachada acristalada de Liz Tascón Nail Spa con rótulo iluminado y mesas de manicura en el interior"
       },
@@ -127,8 +127,8 @@
       "allServices": "Ver carta completa",
       "variablePrice": "Consúltanos",
       "metadata": {
-        "title": "Precios de manicura y pedicura en Barcelona · Liz Tascón Nail Spa",
-        "description": "Consulta los precios de manicura, pedicura, esmaltado semipermanente y esculpido de uñas en Liz Tascón Nail Spa, Barcelona. Pide cita por WhatsApp."
+        "title": "Precios de manicura y pedicura en Barçelona · Liz Tascón Nail Spa",
+        "description": "Consulta los precios de manicura, pedicura, esmaltado semipermanente y esculpido de uñas en Liz Tascón Nail Spa, Barçelona. Pide cita por WhatsApp."
       }
     },
     "gallery": {
@@ -148,8 +148,8 @@
     "closing": {
       "title": "Hablemos de",
       "emphasis": "tu próxima cita.",
-      "description": "Cuéntanos qué tienes en mente y buscamos un horario que te vaya bien.",
-      "action": "Agendar por WhatsApp"
+      "description": "Cuéntanos qué tienes en mente y buscamos el horario que mejor te venga.",
+      "action": "Reservar por WhatsApp"
     },
     "footer": {
       "description": "Manicura, pedicura y diseño de uñas.",

@@ -20,10 +20,11 @@ export function NailoraGalleryCarousel({
 }) {
   const t = useTranslations("PublicSiteGallery");
   const columns = Math.min(3, images.length);
+  const loop = images.length > columns;
   const [carouselRef, api] = useEmblaCarousel({
     active: images.length > 1,
     align: "start",
-    loop: true,
+    loop,
     breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } },
   });
   const [state, setState] = useState({
@@ -107,6 +108,7 @@ export function NailoraGalleryCarousel({
       >
         <div
           className={styles.galleryTrack}
+          data-loop={loop}
           style={{ "--gallery-columns": columns } as CSSProperties}
         >
           {images.map((image, index) => (
@@ -142,6 +144,7 @@ export function NailoraGalleryCarousel({
                   preload={index === (images.length > 1 ? 1 : 0)}
                   draggable={false}
                   className={styles.photo}
+                  style={{ objectPosition: image.objectPosition ?? "center" }}
                 />
               </div>
             </div>

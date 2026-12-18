@@ -71,7 +71,7 @@ export type PublicSiteContent = {
   gallery: {
     title: string;
     emphasis: string;
-    images: readonly { src: string; alt: string }[];
+    images: readonly { src: string; alt: string; objectPosition?: string }[];
   };
   testimonials?: {
     title: string;
